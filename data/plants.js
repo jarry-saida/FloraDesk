@@ -1,4 +1,4 @@
-export const plants = [
+const plants = [
   {
     "id": "plt-001",
     "name": "Menthe Verte",
@@ -1320,3 +1320,4 @@ export const plants = [
     "image": "https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=600&q=80"
   }
 ]
+export default plants;

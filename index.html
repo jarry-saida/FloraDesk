@@ -1,66 +1,138 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="./output.css" rel="stylesheet">
-    <script type="module" src="ui/main.js"></script>
     <title>FloraDesk</title>
 </head>
 
-<body>
-    <header class="flex items-center justify-between bg-amber-900 px-6 py-4">
-        <h1 class="text-white text-2xl">FloraDesk</h1>
-        <nav class="text-white flex items-center gap-6 ">
-            <a href="#TableauDeBord" class="text-[#F8F5EE] hover:text-[#E9DCC7]"><span>Tableau de bord</span></a>
-            <a href="#plantsSection" class="text-[#F8F5EE] hover:text-[#E9DCC7]"><span>Inventaire</span></a>
-            <a href="#Météo" class="text-[#F8F5EE] hover:text-[#E9DCC7]"><span>Météo</span></a>
+<body class="min-h-screen flex flex-col bg-[#F8F5EE] ">
+
+    <header class="flex flex-col  gap-4 bg-amber-900  px-6 py-4 sm:px-6 md:flex-row md:items-center md:justify-between md:gap-6 lg:px-10">
+
+        <h1 class="text-white text-xl text-center sm:text-2xl md:text-left">
+            FloraDesk
+        </h1>
+
+        <nav class="flex flex-wrap justify-center items-center gap-6 text-xs sm:gap-5 sm:text-sm md:gap-6 md:text-base">
+            <a href="#TableauDeBord" class="text-[#F8F5EE] hover:text-[#E9DCC7]">
+                <span>Tableau de bord</span>
+            </a>
+
+            <a href="#plantsSection" class="text-[#F8F5EE] hover:text-[#E9DCC7]">
+                <span>Inventaire</span>
+            </a>
+
+            <a href="#Météo" class="text-[#F8F5EE] hover:text-[#E9DCC7]">
+                <span>Météo</span>
+            </a>
         </nav>
+
     </header>
-    <main>
-        <section id="TableauDeBord">
-            <h2>Tableau de bord</h2>
 
-            <div>
-                <p>Nombre total de références</p>
-                <span id="totalReferences">0</span>
+    <main class="flex-1 w-full px-4 py-5 sm:px-6 sm:py-6 md:px-8 md:py-8 lg:px-12 lg:py-10">
+
+        <section id="TableauDeBord" class="mb-8 md:mb-10 px-6 py-4">
+
+            <h2 class="text-xl text-[#394832] mb-4 sm:text-2xl sm:mb-6">
+                Tableau de bord
+            </h2>
+
+            <div class="flex flex-col gap-6  px-6 py-4 sm:flex-row sm:flex-wrap md:gap-4 lg:flex-nowrap">
+
+                <div class="flex flex-col flex-1 min-w-0 bg-white px-4 py-5 rounded-xl border border-[#E5DCCF] shadow-sm sm:px-5 md:p-6">
+                    <p class="text-xs text-[#8B7259] mb-2 sm:text-sm md:text-base">
+                        Nombre total de références
+                    </p>
+
+                    <span id="totalReferences" class="text-2xl text-[#394832] sm:text-3xl">
+                        0
+                    </span>
+                </div>
+
+                <div class="flex flex-col flex-1 min-w-0 bg-white px-4 py-5 rounded-xl border border-[#E5DCCF] shadow-sm sm:px-5 md:p-6">
+                    <p class="text-xs text-[#8B7259] mb-2 sm:text-sm md:text-base">
+                        Quantité d'unités en stock
+                    </p>
+
+                    <span id="totalQuantity" class="text-2xl text-[#394832] sm:text-3xl">
+                        0
+                    </span>
+                </div>
+
+                <div class="flex flex-col flex-1 min-w-0 bg-white px-4 py-5 rounded-xl border border-[#E5DCCF] shadow-sm sm:px-5 md:p-6">
+                    <p class="text-xs text-[#8B7259] mb-2 sm:text-sm md:text-base">
+                        Valeur totale de l'inventaire
+                    </p>
+
+                    <span id="totalValue" class="text-2xl text-[#394832] sm:text-3xl">
+                        0 DH
+                    </span>
+                </div>
+
             </div>
 
-            <div>
-                <p>Quantité d'unités en stock</p>
-                <span id="totalQuantity">0</span>
-            </div>
-
-            <div>
-                <p>Valeur totale de l'inventaire</p>
-                <span id="totalValue">0 DH</span>
-            </div>
         </section>
 
-        <section id="Météo">
-            <h2>Météo</h2>
+        <section id="Météo" class="bg-white px-4 py-5 px-6 py-4 rounded-xl border border-[#E5DCCF] shadow-sm mb-8 sm:p-6 md:mb-10">
 
-            <div>
-                <label for="villeInput">Ville</label>
+            <h2 class="text-xl text-[#394832] mb-4 sm:text-2xl sm:mb-6">
+                Météo
+            </h2>
 
-                <input type="text" id="villeInput" placeholder="Ex : Agadir">
+            <div class="flex flex-col gap-6 px-6 py-4 sm:gap-4 md:flex-row md:items-end">
 
-                <button type="button" id="searchVille">Chercher</button>
+                <div class="flex flex-col gap-4 flex-1 min-w-0 ">
+
+                    <label for="villeInput" class="text-sm text-[#394832] sm:text-base">
+                        Ville
+                    </label>
+
+                    <input
+                        type="text"
+                        id="villeInput"
+                        placeholder="Ex : Agadir"
+                        class="w-full px-3 py-3 text-sm sm:text-base border border-[#E5DCCF] rounded-lg"
+                    >
+
+                </div>
+
+                <button
+                    type="button"
+                    id="searchVille"
+                    class="bg-amber-900 text-white px-5 py-3 text-sm sm:text-base rounded-lg  w-full md:w-auto md:px-8"
+                >
+                    Chercher
+                </button>
+
             </div>
 
-            <div id="weatherResult"></div>
+            <div id="weatherResult" class="mt-4 sm:mt-6"></div>
+
         </section>
 
+        <section id="searchSection" class="flex px-6 py-4 flex-col gap-6 mb-6 sm:gap-4 md:flex-row md:flex-wrap md:mb-8 lg:flex-nowrap">
 
-        <section id="searchSection">
+            <div id="search" class="w-full min-w-0 md:flex-[2] md:min-w-[220px]">
 
-            <div id="search">
-                <input type="text" id="searchInput" placeholder="Rechercher par nom commun ou scientifique...">
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Rechercher par nom commun ou scientifique..."
+                    class="w-full px-3 py-3 text-sm sm:px-4 sm:text-base bg-white border border-[#E5DCCF] rounded-lg"
+                >
+
             </div>
 
-            <div id="filter">
-                <select id="categoryFilter">
+            <div id="filter" class="w-full min-w-0 md:flex-1 md:min-w-[180px]">
+
+                <select
+                    id="categoryFilter"
+                    class="w-full px-3 py-3 text-sm sm:px-4 sm:text-base bg-white border border-[#E5DCCF] rounded-lg text-[#394832]"
+                >
                     <option value="">Toutes les catégories</option>
                     <option value="Aromatique">Aromatique</option>
                     <option value="Plante d'intérieur">Plante d'intérieur</option>
@@ -68,10 +140,15 @@
                     <option value="Succulente">Succulente</option>
                     <option value="Arbre fruitier">Arbre fruitier</option>
                 </select>
+
             </div>
 
-            <div id="sort">
-                <select id="sortSelect">
+            <div id="sort" class="w-full min-w-0 md:flex-1 md:min-w-[180px]">
+
+                <select
+                    id="sortSelect"
+                    class="w-full px-3 py-3 text-sm sm:px-4 sm:text-base bg-white border border-[#E5DCCF] rounded-lg text-[#394832]"
+                >
                     <option value="">Trier par</option>
                     <option value="name-cr">Nom (A-Z)</option>
                     <option value="name-desc">Nom (Z-A)</option>
@@ -80,22 +157,33 @@
                     <option value="quantity-cr">Quantité (croissante)</option>
                     <option value="quantity-desc">Quantité (décroissante)</option>
                 </select>
+
             </div>
 
         </section>
 
-        <section id="plantsSection"></section>
+        <section id="plantsSection" class="flex flex-col gap-4 w-full sm:gap-5 md:gap-6">
+        </section>
 
-        <div id="emptyState" hidden>
-            <h3>Aucune plante trouvée 🌱</h3>
-            <p>
+        <div id="emptyState" class="flex flex-col items-center justify-center text-center py-8 px-4 sm:py-12 sm:px-6" hidden>
+
+            <h3 class="text-lg text-[#394832] mb-3 sm:text-xl">
+                Aucune plante trouvée 🌱
+            </h3>
+
+            <p class="text-sm text-[#8B7259] max-w-md leading-relaxed sm:text-base">
                 Aucun résultat ne correspond à votre recherche.
                 Essayez de modifier vos filtres.
             </p>
+
         </div>
 
     </main>
-    <footer class="flex bg-amber-900 p-6  justify-center ">© 2026 FloraDesk - Gestion de Pépinière & Météo Agricole </footer>
+
+    <footer class="flex items-center justify-center bg-amber-900 text-white text-center px-3 py-4 text-xs sm:px-4 sm:py-5 sm:text-sm md:text-base">
+        © 2026 FloraDesk - Gestion de Pépinière & Météo Agricole
+    </footer>
+
 </body>
 
 </html>

@@ -28,16 +28,15 @@ AfficherStatistique(dataPlants);
 const SectionPlants = document.querySelector("#plantsSection");
 // console.log(SectionPlants);
 function AfficherPlantes(dataPlants) {
-
     for (let i = 0; i < dataPlants.length; i++) {
         SectionPlants.innerHTML += `
             <article    class="flex flex-col w-full bg-white rounded-xl shadow-md  hover:shadow-xl sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)]
                 xl:w-[calc(25%-18px)]" >
                 
                 <img src="${dataPlants[i].image}" alt="${dataPlants[i].name}" class="w-full h-48">
-
-                <div class="dataPlants[i]-info">
-                    <h2 class="text-xl font-bold text-green-800">${dataPlants[i].name}</h2>
+                
+                <div class = "px-6 py-4 flex flex-col gap-0.5" id = "DivInfoPlant">
+                    <h2 class="text-xl text-green-800">${dataPlants[i].name}</h2>
 
                     <p class="text-sm text-gray-700"><strong>Catégorie :</strong> ${dataPlants[i].category}</p>
                     <p class="text-sm text-gray-700"><strong>Exposition :</strong> ${dataPlants[i].exposition}</p>
@@ -48,10 +47,35 @@ function AfficherPlantes(dataPlants) {
                     <p class="mt-2 pt-3 border-t border-gray-200 text-green-800 text-lg"><strong>Prix total :</strong>
                         ${(dataPlants[i].quantity * dataPlants[i].price).toFixed(2)} DH
                     </p>
+                    <button
+                    type="button"
+                    id="searchVille"
+                    class="bg-red  bg-red-500 text-white px-5 py-3 text-sm sm:text-base rounded-lg  w-full md:w-auto md:px-8"
+                    >
+                    Supprimer
+                    </button>
+                                    <button
+                    type="button"
+                    id="searchVille"
+                    class=" bg-green-600 text-white  px-5 py-3 text-sm sm:text-base rounded-lg  w-full md:w-auto md:px-8"
+                    >
+                    Modifier
+                    </button>
                 </div>
+
             </article>
     `;
+    if (dataPlants[i].quantity <= 5) {
+        const Critique = document.createElement("p");
+        Critique.textContent = "Stock critique";
+        Critique.className = "text-red-700 px-3 py-1 rounded-full text-sm ";
+        // console.log(Critique);
+        const DivInfoPlant = document.querySelectorAll("#DivInfoPlant");
+        // console.log(DivInfoPlant);
+        DivInfoPlant[i].before(Critique);
     }
+    }
+
 }
 AfficherPlantes(dataPlants);
 

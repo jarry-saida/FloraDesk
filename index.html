@@ -23,7 +23,7 @@
                 <span>Tableau de bord</span>
             </a>
 
-            <a href="#plantsSection" class="text-[#F8F5EE] hover:text-[#E9DCC7]">
+            <a href="#Inventaire" class="text-[#F8F5EE] hover:text-[#E9DCC7]">
                 <span>Inventaire</span>
             </a>
 
@@ -78,7 +78,7 @@
 
         </section>
 
-        <section id="Météo" class="bg-white px-4 py-5 px-6 py-4 rounded-xl border border-[#E5DCCF] shadow-sm mb-8 sm:p-6 md:mb-10">
+        <section id="Météo" class="bg-white px-4 py-5 rounded-xl border border-[#E5DCCF] shadow-sm mb-8 sm:p-6 md:mb-10">
 
             <h2 class="text-xl text-[#394832] mb-4 sm:text-2xl sm:mb-6">
                 Météo
@@ -113,9 +113,11 @@
             <div id="weatherResult" class="mt-4 sm:mt-6"></div>
         </section>
 
+        <h2  class="text-xl px-6 py-4 text-[#394832] mb-4 sm:text-2xl sm:mb-6" id="Inventaire">Inventaire</h2>
+        
         <section id="searchSection" class="flex px-6 py-4 flex-col gap-6 mb-6 sm:gap-4 md:flex-row md:flex-wrap md:mb-8 lg:flex-nowrap">
 
-            <div id="search" class="w-full min-w-0 md:flex-[2] md:min-w-[220px]">
+            <div id="search" class="w-full min-w-0 md:flex-2">
 
                 <input
                     type="text"
@@ -126,7 +128,7 @@
 
             </div>
 
-            <div id="filter" class="w-full min-w-0 md:flex-1 md:min-w-[180px]">
+            <div id="filter" class="w-full min-w-0 md:flex-1 md:min-w-180px">
 
                 <select
                     id="categoryFilter"
@@ -142,7 +144,7 @@
 
             </div>
 
-            <div id="sort" class="w-full min-w-0 md:flex-1 md:min-w-[180px]">
+            <div id="sort" class="w-full min-w-0 md:flex-1 md:min-w-180px">
 
                 <select
                     id="sortSelect"
@@ -160,8 +162,10 @@
             </div>
 
         </section>
+       
+        <section id="plantsSection" class="flex flex-wrap gap-4 w-full justify-center sm:gap-5 md:gap-6 ">
 
-        <section id="plantsSection" class="flex flex-col gap-4 w-full sm:gap-5 md:gap-6">
+
         </section>
 
         <div id="emptyState" class="flex flex-col items-center justify-center text-center py-8 px-4 sm:py-12 sm:px-6" hidden>

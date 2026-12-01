@@ -28,9 +28,10 @@ AfficherStatistique(dataPlants);
 const SectionPlants = document.querySelector("#plantsSection");
 // console.log(SectionPlants);
 function AfficherPlantes(dataPlants) {
+    SectionPlants.innerHTML = "";
     for (let i = 0; i < dataPlants.length; i++) {
         SectionPlants.innerHTML += `
-            <article    class="flex flex-col w-full bg-white rounded-xl shadow-md  hover:shadow-xl sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)]
+            <article data-id = "${dataPlants[i].id}"  class="flex flex-col w-full bg-white rounded-xl shadow-md  hover:shadow-xl sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)]
                 xl:w-[calc(25%-18px)]" >
                 
                 <img src="${dataPlants[i].image}" alt="${dataPlants[i].name}" class="w-full h-48">
@@ -49,15 +50,13 @@ function AfficherPlantes(dataPlants) {
                     </p>
                     <button
                     type="button"
-                    id="searchVille"
-                    class="bg-red  bg-red-500 text-white px-5 py-3 text-sm sm:text-base rounded-lg  w-full md:w-auto md:px-8"
+                    class=" btnDelete bg-red  bg-red-500 text-white px-5 py-3 text-sm sm:text-base rounded-lg  w-full md:w-auto md:px-8"
                     >
                     Supprimer
                     </button>
-                                    <button
+                    <button
                     type="button"
-                    id="searchVille"
-                    class=" bg-green-600 text-white  px-5 py-3 text-sm sm:text-base rounded-lg  w-full md:w-auto md:px-8"
+                    class="btnEdit bg-green-600 text-white  px-5 py-3 text-sm sm:text-base rounded-lg  w-full md:w-auto md:px-8"
                     >
                     Modifier
                     </button>
@@ -65,17 +64,49 @@ function AfficherPlantes(dataPlants) {
 
             </article>
     `;
-    if (dataPlants[i].quantity <= 5) {
-        const Critique = document.createElement("p");
-        Critique.textContent = "Stock critique";
-        Critique.className = "text-red-700 px-3 py-1 rounded-full text-sm ";
-        // console.log(Critique);
-        const DivInfoPlant = document.querySelectorAll("#DivInfoPlant");
-        // console.log(DivInfoPlant);
-        DivInfoPlant[i].before(Critique);
-    }
+        if (dataPlants[i].quantity <= 5) {
+            const Critique = document.createElement("p");
+            Critique.textContent = "Stock critique";
+            Critique.className = "text-red-700 px-3 py-1 rounded-full text-sm ";
+            // console.log(Critique);
+            const DivInfoPlant = document.querySelectorAll("#DivInfoPlant");
+            // console.log(DivInfoPlant);
+            DivInfoPlant[i].before(Critique);
+        }
     }
 
 }
 AfficherPlantes(dataPlants);
+//wselt anani ndir supprimer 
+const modalDelete = document.querySelector("#modalDelete");
+// console.log(modalDelete);
+const btnDelete = document.querySelectorAll(".btnDelete");
+// console.log(btnDelete);
+let valueId;
+document.addEventListener("click", (e) => {
+    const target = e.target;
+    // console.log(target.closest(".btnDelete"));
+    if (target.closest(".btnDelete")) {
+        modalDelete.showModal();
+        // console.log(e.currentTarget.closest("[data-id]"));
+        const articlePlant = e.target.closest("[data-id]");
+        valueId = articlePlant.dataset.id;
+        // console.log(valueId);
+    }
+});
+const btnConfirmDelete = document.querySelector("#confirmDelete");
+// console.log(btnConfirmDelete);
+const btnAnnulerDelete = document.querySelector("#annulerDelete");
+// console.log(btnAnnulerDelete);
+btnAnnulerDelete.addEventListener("click", () => modalDelete.close());
+btnConfirmDelete.addEventListener("click", () => {
+    const index = dataPlants.findIndex((plant) => valueId == plant.id);
+    // console.log(index);
+    dataPlants.splice(index, 1);
+    // console.log("newdata " ,dataPlants);
+    modalDelete.close();
+    AfficherStatistique(dataPlants);
+    AfficherPlantes(dataPlants);
+});
+
 

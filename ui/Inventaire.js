@@ -87,13 +87,13 @@ export function AfficherPlantes(dataPlants) {
             </article>
     `;
         if (dataPlants[i].quantity <= 5) {
-            const Critique = document.createElement("p");
-            Critique.textContent = "Stock critique";
-            Critique.className = "text-red-700 px-3 py-1 rounded-full text-sm ";
+            const spanCritique = document.createElement("span");
+            spanCritique.textContent = "Stock critique";
+            spanCritique.className = "text-red-700 px-3 py-1 rounded-full text-sm ";
             // console.log(Critique);
             const DivInfoPlant = document.querySelectorAll(".DivInfoPlant");
             // console.log(DivInfoPlant);
-            DivInfoPlant[i].before(Critique);
+            DivInfoPlant[i].before(spanCritique);
         }
     }
 
@@ -140,7 +140,7 @@ export function AjouterPlant() {
 }
 export function regexNom() {
     const divNom = document.getElementById("DivNom");
-// console.log(divNom);
+    // console.log(divNom);
     const nomRegex = /^[a-zA-ZÀ-ÿ\s'-]{2,}$/;
     const valueNom = inputName.value.trim();
     // console.log(valueNom);
@@ -160,7 +160,7 @@ export function regexNom() {
     }
 }
 export function regexQuantity() {
-const divQuntity = document.getElementById("DivQuantity");
+    const divQuntity = document.getElementById("DivQuantity");
 
     const quantiteRegex = /^\d+$/;
     const valueQuantity = inputQuantity.value;
@@ -177,7 +177,7 @@ const divQuntity = document.getElementById("DivQuantity");
     }
 }
 export function regexPrice() {
-const divPrice = document.getElementById("DivPrice");
+    const divPrice = document.getElementById("DivPrice");
 
     const prixRegex = /^\d+(\.\d{1,2})?$/;
     const valuePrice = inputPrice.value;
@@ -194,7 +194,7 @@ const divPrice = document.getElementById("DivPrice");
     }
 }
 export function regexImage() {
-const divImage = document.getElementById("DivImage");
+    const divImage = document.getElementById("DivImage");
 
     const imageRegex = /^https:\/\/[^\s]+$/;
     const valueURL = inputImage.value;
@@ -211,7 +211,7 @@ const divImage = document.getElementById("DivImage");
     }
 }
 export function regexCategorie() {
-const divCategorie = document.getElementById("DivCategorie");
+    const divCategorie = document.getElementById("DivCategorie");
 
     const valueCategorie = selectCategory.value;
     if (valueCategorie) {
@@ -227,7 +227,7 @@ const divCategorie = document.getElementById("DivCategorie");
     }
 }
 export function regexExposition() {
-const divExposition = document.getElementById("DivExposition");
+    const divExposition = document.getElementById("DivExposition");
 
     const valueExposition = selectExposition.value;
     if (valueExposition) {
@@ -243,7 +243,7 @@ const divExposition = document.getElementById("DivExposition");
     }
 }
 export function regexWatering() {
-const divWatering = document.getElementById("DivWatering");
+    const divWatering = document.getElementById("DivWatering");
 
     const valueWateing = selectWatering.value;
     if (valueWateing) {
@@ -299,36 +299,44 @@ export function sortPlants() {
         case VALUE_OPTIONS_SORT.nameCroissant:
             dataPlants.sort((a, b) => a.name.localeCompare(b.name));
             // console.log(dataPlants);
-            AfficherPlantes(dataPlants);
-            AfficherStatistique(dataPlants);
             break;
         case VALUE_OPTIONS_SORT.nameDecroissant:
             dataPlants.sort((a, b) => b.name.localeCompare(a.name));
-            AfficherPlantes(dataPlants);
-            AfficherStatistique(dataPlants);
             break;
         case VALUE_OPTIONS_SORT.prixCroissant:
             dataPlants.sort((a, b) => a.price - b.price);
-            AfficherPlantes(dataPlants);
-            AfficherStatistique(dataPlants);
             break;
         case VALUE_OPTIONS_SORT.prixDecroissant:
             dataPlants.sort((a, b) => b.price - a.price);
-            AfficherPlantes(dataPlants);
-            AfficherStatistique(dataPlants);
             break;
         case VALUE_OPTIONS_SORT.quantityCroissant:
             dataPlants.sort((a, b) => a.quantity - b.quantity);
-            AfficherPlantes(dataPlants);
-            AfficherStatistique(dataPlants);
             break;
         case VALUE_OPTIONS_SORT.quantityDecroissant:
             dataPlants.sort((a, b) => b.quantity - a.quantity);
-            AfficherPlantes(dataPlants);
-            AfficherStatistique(dataPlants);
             break;
     }
 
+}
+export const filterSelect = document.querySelector("#categoryFilter");
+// console.log(filterSelect);
+export function filtrerPlantCategorie() {
+    const valueSelect = filterSelect.value;
+    // console.log(valueSelect);
+    const plantsFiltre = dataPlants.filter((plant) => plant.category == valueSelect);
+    // console.log(plantsFiltre);
+    AfficherPlantes(plantsFiltre);
+    AfficherStatistique(plantsFiltre);
+}
+export const searchInput = document.querySelector("#searchInput");
+// console.log(searchInput);
+export function searchPlantName() {
+    const valueInput = searchInput.value.toLowerCase();
+    // console.log(valueInput);
+    const plantsFiltre = dataPlants.filter((plant) => plant.name.toLowerCase().includes(valueInput) || plant.scientificName.toLowerCase().includes(valueInput));
+    console.log(plantsFiltre);
+    AfficherPlantes(plantsFiltre);
+    AfficherStatistique(plantsFiltre);
 }
 
 

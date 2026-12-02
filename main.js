@@ -1,4 +1,7 @@
-import { dataPlants,AfficherPlantes,AfficherStatistique,supprimerSwal,modificationSwal,AjouterPlant,sortPlants,afficherSelectSort,RegexModal } from "./ui/Inventaire.js";
+import {dataPlants,AfficherPlantes,AfficherStatistique,
+        supprimerSwal,modificationSwal,AjouterPlant,sortPlants,
+        afficherSelectSort,RegexModal,filtrerPlantCategorie,filterSelect,searchInput,searchPlantName }
+from "./ui/Inventaire.js";
 // console.log(plants);
 AfficherStatistique(dataPlants);
 AfficherPlantes(dataPlants);
@@ -100,8 +103,14 @@ btnAdd.addEventListener("click", () => {
     btnAjouterModale.hidden = false;
     modalEditPlant.showModal();
 });
-
 afficherSelectSort();
 const sortSelect = document.querySelector("#sortSelect");
 // console.log(sortSelect);
-sortSelect.addEventListener("change", sortPlants);
+sortSelect.addEventListener("change", ()=>{
+    sortPlants();
+    AfficherPlantes(dataPlants);
+});
+filterSelect.addEventListener("change",filtrerPlantCategorie);
+searchInput.addEventListener("input",searchPlantName);
+
+

@@ -334,10 +334,16 @@ export function searchPlantName() {
     const valueInput = searchInput.value.toLowerCase();
     // console.log(valueInput);
     const plantsFiltre = dataPlants.filter((plant) => plant.name.toLowerCase().includes(valueInput) || plant.scientificName.toLowerCase().includes(valueInput));
-    console.log(plantsFiltre);
+    // console.log(plantsFiltre);
+    if (plantsFiltre.length == 0) {
+        const emptyState = document.querySelector("#emptyState");
+        emptyState.hidden = false;
+    }
     AfficherPlantes(plantsFiltre);
     AfficherStatistique(plantsFiltre);
+
 }
+
 
 
 

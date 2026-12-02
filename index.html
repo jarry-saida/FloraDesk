@@ -5,7 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="./output.css" rel="stylesheet">
-    <script type="module" src="/main/Inventaire.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script type="module" src="/main.js"></script>
     <title>FloraDesk</title>
 </head>
 
@@ -136,19 +137,7 @@
 
             </div>
 
-            <div id="sort" class="w-full min-w-0 md:flex-1 md:min-w-180px">
-
-                <select id="sortSelect"
-                    class="w-full px-3 py-3 text-sm sm:px-4 sm:text-base bg-white border border-[#E5DCCF] rounded-lg text-[#394832]">
-                    <option value="">Trier par</option>
-                    <option value="name-cr">Nom (A-Z)</option>
-                    <option value="name-desc">Nom (Z-A)</option>
-                    <option value="price-cr">Prix (croissant)</option>
-                    <option value="price-desc">Prix (décroissant)</option>
-                    <option value="quantity-cr">Quantité (croissante)</option>
-                    <option value="quantity-desc">Quantité (décroissante)</option>
-                </select>
-
+            <div id="Divsort" class="w-full min-w-0 md:flex-1 md:min-w-180px">
             </div>
             <button id="btnAdd" type="button" class="px-5 py-3 bg-blue-950 text-white rounded-lg hover:bg-blue-700">
                 + Ajouter plante

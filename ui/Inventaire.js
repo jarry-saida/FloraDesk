@@ -1,14 +1,37 @@
 import plants from "../data/plants.js";
-// console.log(plants);
-const dataPlants = plants;
+export const dataPlants = plants;
 // console.log(dataPlants);
+export function modificationSwal() {
+    Swal.fire({
+        title: "Modification réussie !",
+        icon: "success",
+        confirmButtonText: "Annuler",
+        confirmButtonColor: "#394832"
+    });
+}
+export function supprimerSwal() {
+    Swal.fire({
+        title: "Suppression réussie !",
+        icon: "success",
+        confirmButtonText: "Annuler",
+        confirmButtonColor: "#394832"
+    });
+}
+export function ajouterSwal() {
+    Swal.fire({
+        title: "ajouter réussie !",
+        icon: "success",
+        confirmButtonText: "Annuler",
+        confirmButtonColor: "#394832"
+    });
+}
 const spanTotalReferences = document.querySelector("#totalReferences");
 // console.log(spanTotalReferences);
 const spanTotalQuantity = document.querySelector("#totalQuantity");
 // console.log(spanTotalQuantity);
 const spanTotalValue = document.querySelector("#totalValue");
 // console.log(spanTotalValue);
-function AfficherStatistique(dataPlants) {
+export function AfficherStatistique(dataPlants) {
 
     spanTotalReferences.textContent = dataPlants.length;
 
@@ -24,10 +47,9 @@ function AfficherStatistique(dataPlants) {
     // console.log(totalStock);
     spanTotalQuantity.textContent = totalStock;
 }
-AfficherStatistique(dataPlants);
 const SectionPlants = document.querySelector("#plantsSection");
 // console.log(SectionPlants);
-function AfficherPlantes(dataPlants) {
+export function AfficherPlantes(dataPlants) {
     SectionPlants.innerHTML = "";
     for (let i = 0; i < dataPlants.length; i++) {
         SectionPlants.innerHTML += `
@@ -65,19 +87,17 @@ function AfficherPlantes(dataPlants) {
             </article>
     `;
         if (dataPlants[i].quantity <= 5) {
-            const Critique = document.createElement("p");
-            Critique.textContent = "Stock critique";
-            Critique.className = "text-red-700 px-3 py-1 rounded-full text-sm ";
+            const spanCritique = document.createElement("span");
+            spanCritique.textContent = "Stock critique";
+            spanCritique.className = "text-red-700 px-3 py-1 rounded-full text-sm ";
             // console.log(Critique);
             const DivInfoPlant = document.querySelectorAll(".DivInfoPlant");
             // console.log(DivInfoPlant);
-            DivInfoPlant[i].before(Critique);
+            DivInfoPlant[i].before(spanCritique);
         }
     }
 
 }
-AfficherPlantes(dataPlants);
-//wselt anani ndir supprimer 
 const modalDelete = document.querySelector("#modalDelete");
 // console.log(modalDelete);
 const modalEditPlant = document.querySelector("#modalEditPlant");
@@ -90,64 +110,11 @@ const selectWatering = document.querySelector("#editPlantWatering");
 const inputQuantity = document.querySelector("#editPlantQuantity");
 const inputPrice = document.querySelector("#editPlantPrice");
 // console.log(inputImage,inputName,selectCategory,selectExposition,selectWatering,inputQuantity,inputPrice);
-let valueIdDelete;
-let valueIdEdit;
 const btnAjouterModale = document.getElementById("btnAjouterModale");
 // console.log(btnAjouterModale);
 const btnSubmit = document.getElementById("btnSubmit");
 // console.log(btnSubmit);
-document.addEventListener("click", (e) => {
-    const target = e.target;
-    // console.log(target.closest(".btnDelete"));
-    const articlePlant = e.target.closest("[data-id]");
-    // console.log(e.currentTarget.closest("[data-id]"));
-    if (target.closest(".btnDelete")) {
-        modalDelete.showModal();
-        // console.log(articlePlant);
-        valueIdDelete = articlePlant.dataset.id;
-        // console.log(valueIdDelete);
-    }
-    if (target.closest(".btnEdit")) {
-        modalEditPlant.showModal();
-        btnAjouterModale.hidden = true;
-        btnSubmit.hidden = false;
-        // console.log("target", modalEditPlant)
-        // console.log("click edit");
-        // console.log(articlePlant);
-        valueIdEdit = articlePlant.dataset.id;
-        // console.log(valueIdEdit);
-        const ValuePlant = dataPlants.find((plant) => plant.id === valueIdEdit);
-        // console.log(ValuePlant);
-        // console.log(ValuePlant.name);
-        // console.log(ValuePlant.image);
-        inputName.value = ValuePlant.name;
-        inputImage.value = ValuePlant.image;
-        selectCategory.value = ValuePlant.category;
-        selectExposition.value = ValuePlant.exposition;
-        selectWatering.value = ValuePlant.watering;
-        inputQuantity.value = ValuePlant.quantity;
-        inputPrice.value = ValuePlant.price;
-    }
-});
-const btnConfirmDelete = document.querySelector("#confirmDelete");
-// console.log(btnConfirmDelete);
-const btnAnnulerDelete = document.querySelector("#annulerDelete");
-// console.log(btnAnnulerDelete);
-btnAnnulerDelete.addEventListener("click", () => modalDelete.close());
-btnConfirmDelete.addEventListener("click", () => {
-    const index = dataPlants.findIndex((plant) => valueIdDelete == plant.id);
-    // console.log(index);
-    dataPlants.splice(index, 1);
-    // console.log("newdata " ,dataPlants);
-    modalDelete.close();
-    AfficherStatistique(dataPlants);
-    AfficherPlantes(dataPlants);
-});
-const btnAnnulerEdit = document.querySelector("#btnAnnulerEdit");
-btnAnnulerEdit.addEventListener("click", () => modalEditPlant.close());
-const formEditPlant = document.querySelector("#formEditPlant");
-// console.log(formEditPlant);
-function AjouterPlant() {
+export function AjouterPlant() {
     if (!RegexModal()) {
         return;
     }
@@ -164,42 +131,16 @@ function AjouterPlant() {
         price: Number(inputPrice.value),
         image: inputImage.value
     };
-    console.log(newPlant);
+    // console.log(newPlant);
     dataPlants.push(newPlant);
+    ajouterSwal();
     AfficherPlantes(dataPlants);
     AfficherStatistique(dataPlants);
     modalEditPlant.close();
 }
-btnAjouterModale.addEventListener("click", AjouterPlant);
-formEditPlant.addEventListener("submit", (e) => {
-    e.preventDefault();
-    if (!RegexModal()) {
-        return;
-    }
-    const ValuePlant = dataPlants.find((plant) => plant.id == valueIdEdit); 
-    if (!ValuePlant) return;   
-    ValuePlant.name = inputName.value;
-    ValuePlant.image = inputImage.value;
-    ValuePlant.category = selectCategory.value;
-    ValuePlant.exposition = selectExposition.value;
-    ValuePlant.watering = selectWatering.value;
-    ValuePlant.quantity = Number(inputQuantity.value);
-    ValuePlant.price = Number(inputPrice.value);
-    // console.log(ValuePlant);
-    AfficherPlantes(dataPlants);
-    AfficherStatistique(dataPlants);
-    modalEditPlant.close();
-});
-const btnAdd = document.querySelector("#btnAdd");
-btnAdd.addEventListener("click", () => {
-    formEditPlant.reset();
-    btnSubmit.hidden = true;
-    btnAjouterModale.hidden = false;
-    modalEditPlant.showModal();
-});
-const divNom = document.getElementById("DivNom");
-// console.log(divNom);
-function regexNom() {
+export function regexNom() {
+    const divNom = document.getElementById("DivNom");
+    // console.log(divNom);
     const nomRegex = /^[a-zA-ZÀ-ÿ\s'-]{2,}$/;
     const valueNom = inputName.value.trim();
     // console.log(valueNom);
@@ -218,8 +159,9 @@ function regexNom() {
         return false;
     }
 }
-const divQuntity = document.getElementById("DivQuantity");
-function regexQuantity() {
+export function regexQuantity() {
+    const divQuntity = document.getElementById("DivQuantity");
+
     const quantiteRegex = /^\d+$/;
     const valueQuantity = inputQuantity.value;
     if (quantiteRegex.test(valueQuantity)) {
@@ -234,8 +176,9 @@ function regexQuantity() {
         return false;
     }
 }
-const divPrice = document.getElementById("DivPrice");
-function regexPrice() {
+export function regexPrice() {
+    const divPrice = document.getElementById("DivPrice");
+
     const prixRegex = /^\d+(\.\d{1,2})?$/;
     const valuePrice = inputPrice.value;
     if (prixRegex.test(valuePrice)) {
@@ -250,8 +193,9 @@ function regexPrice() {
         return false;
     }
 }
-const divImage = document.getElementById("DivImage");
-function regexImage() {
+export function regexImage() {
+    const divImage = document.getElementById("DivImage");
+
     const imageRegex = /^https:\/\/[^\s]+$/;
     const valueURL = inputImage.value;
     if (valueURL === "" || imageRegex.test(valueURL)) {
@@ -266,8 +210,9 @@ function regexImage() {
         return false;
     }
 }
-const divCategorie = document.getElementById("DivCategorie");
-function regexCategorie() {
+export function regexCategorie() {
+    const divCategorie = document.getElementById("DivCategorie");
+
     const valueCategorie = selectCategory.value;
     if (valueCategorie) {
         divCategorie.querySelector("span")?.remove();
@@ -281,8 +226,9 @@ function regexCategorie() {
         return false;
     }
 }
-const divExposition= document.getElementById("DivExposition");
-function regexExposition() {
+export function regexExposition() {
+    const divExposition = document.getElementById("DivExposition");
+
     const valueExposition = selectExposition.value;
     if (valueExposition) {
         divExposition.querySelector("span")?.remove();
@@ -296,8 +242,9 @@ function regexExposition() {
         return false;
     }
 }
-const divWatering = document.getElementById("DivWatering");
-function regexWatering() {
+export function regexWatering() {
+    const divWatering = document.getElementById("DivWatering");
+
     const valueWateing = selectWatering.value;
     if (valueWateing) {
         divWatering.querySelector("span")?.remove();
@@ -311,7 +258,7 @@ function regexWatering() {
         return false;
     }
 }
-function RegexModal() {
+export function RegexModal() {
     const nom = regexNom();
     const quantity = regexQuantity();
     const price = regexPrice();
@@ -322,6 +269,85 @@ function RegexModal() {
 
     return nom && price && image && categorie && watering && quantity && exposition;
 }
+export const Divsort = document.querySelector("#Divsort");
+export const VALUE_OPTIONS_SORT = {
+    nameCroissant: "name-cr",
+    nameDecroissant: "name-desc",
+    prixCroissant: "price-cr",
+    prixDecroissant: "price-desc",
+    quantityCroissant: "quantity-cr",
+    quantityDecroissant: "quantity-desc"
+}
+export function afficherSelectSort() {
+    Divsort.innerHTML = `
+                <select id="sortSelect"
+                    class="w-full px-3 py-3 text-sm sm:px-4 sm:text-base bg-white border border-[#E5DCCF] rounded-lg text-[#394832]">
+                    <option value="">Trier par</option>
+                    <option value="${VALUE_OPTIONS_SORT.nameCroissant}">Nom (A-Z)</option>
+                    <option value="${VALUE_OPTIONS_SORT.nameDecroissant}">Nom (Z-A)</option>
+                    <option value="${VALUE_OPTIONS_SORT.prixCroissant}">Prix (croissant)</option>
+                    <option value="${VALUE_OPTIONS_SORT.prixDecroissant}">Prix (décroissant)</option>
+                    <option value="${VALUE_OPTIONS_SORT.quantityCroissant}">Quantité (croissante)</option>
+                    <option value="${VALUE_OPTIONS_SORT.quantityDecroissant}">Quantité (décroissante)</option>
+                </select>
+    `
+}
+export function sortPlants() {
+    const valueSelectSort = sortSelect.value;
+    // console.log(valueSelectSort);
+    switch (valueSelectSort) {
+        case VALUE_OPTIONS_SORT.nameCroissant:
+            dataPlants.sort((a, b) => a.name.localeCompare(b.name));
+            // console.log(dataPlants);
+            break;
+        case VALUE_OPTIONS_SORT.nameDecroissant:
+            dataPlants.sort((a, b) => b.name.localeCompare(a.name));
+            break;
+        case VALUE_OPTIONS_SORT.prixCroissant:
+            dataPlants.sort((a, b) => a.price - b.price);
+            break;
+        case VALUE_OPTIONS_SORT.prixDecroissant:
+            dataPlants.sort((a, b) => b.price - a.price);
+            break;
+        case VALUE_OPTIONS_SORT.quantityCroissant:
+            dataPlants.sort((a, b) => a.quantity - b.quantity);
+            break;
+        case VALUE_OPTIONS_SORT.quantityDecroissant:
+            dataPlants.sort((a, b) => b.quantity - a.quantity);
+            break;
+    }
+
+}
+export const filterSelect = document.querySelector("#categoryFilter");
+// console.log(filterSelect);
+export function filtrerPlantCategorie() {
+    const valueSelect = filterSelect.value;
+    // console.log(valueSelect);
+    const plantsFiltre = dataPlants.filter((plant) => plant.category == valueSelect);
+    // console.log(plantsFiltre);
+    AfficherPlantes(plantsFiltre);
+    AfficherStatistique(plantsFiltre);
+}
+export const searchInput = document.querySelector("#searchInput");
+// console.log(searchInput);
+export function searchPlantName() {
+    const valueInput = searchInput.value.toLowerCase();
+    // console.log(valueInput);
+    const plantsFiltre = dataPlants.filter((plant) => plant.name.toLowerCase().includes(valueInput) || plant.scientificName.toLowerCase().includes(valueInput));
+    // console.log(plantsFiltre);
+    if (plantsFiltre.length == 0) {
+        const emptyState = document.querySelector("#emptyState");
+        emptyState.hidden = false;
+    }
+    AfficherPlantes(plantsFiltre);
+    AfficherStatistique(plantsFiltre);
+
+}
+
+
+
+
+
 
 
 

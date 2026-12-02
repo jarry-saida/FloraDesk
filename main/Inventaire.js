@@ -36,7 +36,7 @@ function AfficherPlantes(dataPlants) {
                 
                 <img src="${dataPlants[i].image}" alt="${dataPlants[i].name}" class="imgPlant w-full h-48">
                 
-                <div class = "px-6 py-4 flex flex-col gap-0.5" id = "DivInfoPlant">
+                <div class = "px-6 py-4 flex flex-col gap-0.5 DivInfoPlant">
                     <h2 id = "namePlant" class="text-xl text-green-800">${dataPlants[i].name}</h2>
 
                     <p class="catégoriePlant text-sm text-gray-700"><strong>Catégorie :</strong> ${dataPlants[i].category}</p>
@@ -69,7 +69,7 @@ function AfficherPlantes(dataPlants) {
             Critique.textContent = "Stock critique";
             Critique.className = "text-red-700 px-3 py-1 rounded-full text-sm ";
             // console.log(Critique);
-            const DivInfoPlant = document.querySelectorAll("#DivInfoPlant");
+            const DivInfoPlant = document.querySelectorAll(".DivInfoPlant");
             // console.log(DivInfoPlant);
             DivInfoPlant[i].before(Critique);
         }
@@ -92,6 +92,10 @@ const inputPrice = document.querySelector("#editPlantPrice");
 // console.log(inputImage,inputName,selectCategory,selectExposition,selectWatering,inputQuantity,inputPrice);
 let valueIdDelete;
 let valueIdEdit;
+const btnAjouterModale = document.getElementById("btnAjouterModale");
+// console.log(btnAjouterModale);
+const btnSubmit = document.getElementById("btnSubmit");
+// console.log(btnSubmit);
 document.addEventListener("click", (e) => {
     const target = e.target;
     // console.log(target.closest(".btnDelete"));
@@ -105,7 +109,9 @@ document.addEventListener("click", (e) => {
     }
     if (target.closest(".btnEdit")) {
         modalEditPlant.showModal();
-        console.log("target", modalEditPlant)
+        btnAjouterModale.hidden = true;
+        btnSubmit.hidden = false;
+        // console.log("target", modalEditPlant)
         // console.log("click edit");
         // console.log(articlePlant);
         valueIdEdit = articlePlant.dataset.id;
@@ -141,49 +147,63 @@ const btnAnnulerEdit = document.querySelector("#btnAnnulerEdit");
 btnAnnulerEdit.addEventListener("click", () => modalEditPlant.close());
 const formEditPlant = document.querySelector("#formEditPlant");
 // console.log(formEditPlant);
-const newPlant = {
-    id: null,
-    name: null,
-    scientificName: null,
-    category: null,
-    exposition: null,
-    watering: null,
-    quantity: null,
-    price: null,
-    image: null
+function AjouterPlant() {
+    if (!RegexModal()) {
+        return;
+    }
+    btnSubmit.hidden = true;
+    btnAjouterModale.hidden = false;
+    const newPlant = {
+        id: Date.now().toString(),
+        name: inputName.value,
+        scientificName: inputName.value,
+        category: selectCategory.value,
+        exposition: selectExposition.value,
+        watering: selectWatering.value,
+        quantity: Number(inputQuantity.value),
+        price: Number(inputPrice.value),
+        image: inputImage.value
+    };
+    console.log(newPlant);
+    dataPlants.push(newPlant);
+    AfficherPlantes(dataPlants);
+    AfficherStatistique(dataPlants);
+    modalEditPlant.close();
 }
+btnAjouterModale.addEventListener("click", AjouterPlant);
 formEditPlant.addEventListener("submit", (e) => {
     e.preventDefault();
     if (!RegexModal()) {
         return;
     }
-    const ValuePlant = dataPlants.find((plant) => plant.id == valueIdEdit);    
+    const ValuePlant = dataPlants.find((plant) => plant.id == valueIdEdit); 
+    if (!ValuePlant) return;   
     ValuePlant.name = inputName.value;
-    // console.log(typeof inputName.value);
     ValuePlant.image = inputImage.value;
     ValuePlant.category = selectCategory.value;
     ValuePlant.exposition = selectExposition.value;
     ValuePlant.watering = selectWatering.value;
-    ValuePlant.quantity = inputQuantity.value;
-    ValuePlant.price = inputPrice.value;
+    ValuePlant.quantity = Number(inputQuantity.value);
+    ValuePlant.price = Number(inputPrice.value);
     // console.log(ValuePlant);
-    // console.log(newPlant);
-    dataPlants.push(newPlant);
     AfficherPlantes(dataPlants);
     AfficherStatistique(dataPlants);
     modalEditPlant.close();
 });
 const btnAdd = document.querySelector("#btnAdd");
-btnAdd.addEventListener("click", () => modalEditPlant.showModal())
+btnAdd.addEventListener("click", () => {
+    formEditPlant.reset();
+    btnSubmit.hidden = true;
+    btnAjouterModale.hidden = false;
+    modalEditPlant.showModal();
+});
 const divNom = document.getElementById("DivNom");
 // console.log(divNom);
 function regexNom() {
     const nomRegex = /^[a-zA-ZÀ-ÿ\s'-]{2,}$/;
-    const valueNom = inputName.value;
+    const valueNom = inputName.value.trim();
     // console.log(valueNom);
     if (nomRegex.test(valueNom)) {
-        newPlant.name = valueNom;
-        newPlant.scientificName = valueNom;
         divNom.querySelector("span")?.remove();
         return true;
     } else {
@@ -203,7 +223,6 @@ function regexQuantity() {
     const quantiteRegex = /^\d+$/;
     const valueQuantity = inputQuantity.value;
     if (quantiteRegex.test(valueQuantity)) {
-        newPlant.quantity = valueQuantity;
         divQuntity.querySelector("span")?.remove();
         return true;
     } else {
@@ -220,7 +239,6 @@ function regexPrice() {
     const prixRegex = /^\d+(\.\d{1,2})?$/;
     const valuePrice = inputPrice.value;
     if (prixRegex.test(valuePrice)) {
-        newPlant.price = valuePrice;
         divPrice.querySelector("span")?.remove();
         return true;
     } else {
@@ -236,8 +254,7 @@ const divImage = document.getElementById("DivImage");
 function regexImage() {
     const imageRegex = /^https:\/\/[^\s]+$/;
     const valueURL = inputImage.value;
-    if (imageRegex.test(valueURL)) {
-        newPlant.image = valueURL;
+    if (valueURL === "" || imageRegex.test(valueURL)) {
         divImage.querySelector("span")?.remove();
         return true;
     } else {
@@ -253,7 +270,6 @@ const divCategorie = document.getElementById("DivCategorie");
 function regexCategorie() {
     const valueCategorie = selectCategory.value;
     if (valueCategorie) {
-        newPlant.category = valueCategorie;
         divCategorie.querySelector("span")?.remove();
         return true;
     } else {
@@ -269,7 +285,6 @@ const divExposition= document.getElementById("DivExposition");
 function regexExposition() {
     const valueExposition = selectExposition.value;
     if (valueExposition) {
-        newPlant.exposition = valueExposition;
         divExposition.querySelector("span")?.remove();
         return true;
     } else {
@@ -285,7 +300,6 @@ const divWatering = document.getElementById("DivWatering");
 function regexWatering() {
     const valueWateing = selectWatering.value;
     if (valueWateing) {
-        newPlant.watering = valueWateing;
         divWatering.querySelector("span")?.remove();
         return true;
     } else {

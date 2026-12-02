@@ -150,6 +150,9 @@
                 </select>
 
             </div>
+            <button id="btnAdd" type="button" class="px-5 py-3 bg-blue-950 text-white rounded-lg hover:bg-blue-700">
+                + Ajouter plante
+            </button>
 
         </section>
 
@@ -186,7 +189,7 @@
                 <form id="formEditPlant" class="flex flex-col gap-4">
 
 
-                    <div>
+                    <div id="DivNom">
                         <label class="block text-sm text-gray-700 mb-1">
                             Nom de la plante
                         </label>
@@ -195,16 +198,16 @@
                             placeholder="Ex : Monstera">
                     </div>
 
-                    <div>
+                    <div id="DivImage">
                         <label class="block text-sm text-gray-700 mb-1">
                             URL de l'image
                         </label>
                         <input type="text" id="editPlantImage"
                             class="w-full border border-gray-300 rounded-lg p-3"
-                            placeholder="https://image.com/plante.jpg">
+                            placeholder= "https://images.unsplash.com/photo-1?auto=format=80">
                     </div>
 
-                    <div>
+                    <div id="DivCategorie">
                         <label class="block text-sm text-gray-700 mb-1">
                             Catégorie
                         </label>
@@ -219,7 +222,7 @@
                         </select>
                     </div>
 
-                    <div>
+                    <div id="DivExposition">
                         <label class="block text-sm text-gray-700 mb-1">
                             Exposition
                         </label>
@@ -231,7 +234,7 @@
                         </select>
                     </div>
 
-                    <div>
+                    <div id="DivWatering">
                         <label class="block text-sm text-gray-700 mb-1">
                             Arrosage
                         </label>
@@ -245,7 +248,7 @@
 
                     <div class="flex  gap-4">
 
-                        <div>
+                        <div id="DivQuantity">
                             <label class="block text-sm  text-gray-700 mb-1">
                                 Quantité
                             </label>
@@ -253,12 +256,12 @@
                                 class="w-full border border-gray-300 rounded-lg p-3" placeholder="0">
                         </div>
 
-                        <div>
+                        <div id="DivPrice">
                             <label class="block text-sm text-gray-700 mb-1">
                                 Prix unitaire (DH)
                             </label>
                             <input type="number" id="editPlantPrice" min="0"
-                                class="w-full border border-gray-300 rounded-lg p-3" placeholder="0.00">
+                                class="w-full border border-gray-300 rounded-lg p-3" placeholder="0">
                         </div>
 
                     </div>

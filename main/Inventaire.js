@@ -141,20 +141,174 @@ const btnAnnulerEdit = document.querySelector("#btnAnnulerEdit");
 btnAnnulerEdit.addEventListener("click", () => modalEditPlant.close());
 const formEditPlant = document.querySelector("#formEditPlant");
 // console.log(formEditPlant);
+const newPlant = {
+    id: null,
+    name: null,
+    scientificName: null,
+    category: null,
+    exposition: null,
+    watering: null,
+    quantity: null,
+    price: null,
+    image: null
+}
 formEditPlant.addEventListener("submit", (e) => {
     e.preventDefault();
-    const ValuePlant = dataPlants.find((plant) => plant.id === valueIdEdit);
+    if (!RegexModal()) {
+        return;
+    }
+    const ValuePlant = dataPlants.find((plant) => plant.id == valueIdEdit);    
     ValuePlant.name = inputName.value;
+    // console.log(typeof inputName.value);
     ValuePlant.image = inputImage.value;
     ValuePlant.category = selectCategory.value;
     ValuePlant.exposition = selectExposition.value;
     ValuePlant.watering = selectWatering.value;
     ValuePlant.quantity = inputQuantity.value;
     ValuePlant.price = inputPrice.value;
+    // console.log(ValuePlant);
+    // console.log(newPlant);
+    dataPlants.push(newPlant);
+    AfficherPlantes(dataPlants);
+    AfficherStatistique(dataPlants);
     modalEditPlant.close();
-    AfficherPlantes(dataPlants);
-    AfficherPlantes(dataPlants);
 });
+const btnAdd = document.querySelector("#btnAdd");
+btnAdd.addEventListener("click", () => modalEditPlant.showModal())
+const divNom = document.getElementById("DivNom");
+// console.log(divNom);
+function regexNom() {
+    const nomRegex = /^[a-zA-ZÀ-ÿ\s'-]{2,}$/;
+    const valueNom = inputName.value;
+    // console.log(valueNom);
+    if (nomRegex.test(valueNom)) {
+        newPlant.name = valueNom;
+        newPlant.scientificName = valueNom;
+        divNom.querySelector("span")?.remove();
+        return true;
+    } else {
+        divNom.querySelector("span")?.remove();
+        const span = document.createElement("span");
+        span.textContent = "Vous avez entrer un nom invalide";
+        // console.log(span);
+        span.style.color = "red";
+        // console.log(divNom);
+        divNom.appendChild(span);
+        // console.log(divNom);
+        return false;
+    }
+}
+const divQuntity = document.getElementById("DivQuantity");
+function regexQuantity() {
+    const quantiteRegex = /^\d+$/;
+    const valueQuantity = inputQuantity.value;
+    if (quantiteRegex.test(valueQuantity)) {
+        newPlant.quantity = valueQuantity;
+        divQuntity.querySelector("span")?.remove();
+        return true;
+    } else {
+        divQuntity.querySelector("span")?.remove();
+        const span = document.createElement("span");
+        span.textContent = "Vous avez entrer une quantity invalide";
+        span.style.color = "red";
+        divQuntity.appendChild(span);
+        return false;
+    }
+}
+const divPrice = document.getElementById("DivPrice");
+function regexPrice() {
+    const prixRegex = /^\d+(\.\d{1,2})?$/;
+    const valuePrice = inputPrice.value;
+    if (prixRegex.test(valuePrice)) {
+        newPlant.price = valuePrice;
+        divPrice.querySelector("span")?.remove();
+        return true;
+    } else {
+        divPrice.querySelector("span")?.remove();
+        const span = document.createElement("span");
+        span.textContent = "Vous avez entrer un prix invalide";
+        span.style.color = "red";
+        divPrice.appendChild(span);
+        return false;
+    }
+}
+const divImage = document.getElementById("DivImage");
+function regexImage() {
+    const imageRegex = /^https:\/\/[^\s]+$/;
+    const valueURL = inputImage.value;
+    if (imageRegex.test(valueURL)) {
+        newPlant.image = valueURL;
+        divImage.querySelector("span")?.remove();
+        return true;
+    } else {
+        divImage.querySelector("span")?.remove();
+        const span = document.createElement("span");
+        span.textContent = "Vous avez entrer un URL invalide";
+        span.style.color = "red";
+        divImage.appendChild(span);
+        return false;
+    }
+}
+const divCategorie = document.getElementById("DivCategorie");
+function regexCategorie() {
+    const valueCategorie = selectCategory.value;
+    if (valueCategorie) {
+        newPlant.category = valueCategorie;
+        divCategorie.querySelector("span")?.remove();
+        return true;
+    } else {
+        divCategorie.querySelector("span")?.remove();
+        const span = document.createElement("span");
+        span.textContent = "choisir un catégorie";
+        span.style.color = "red";
+        divCategorie.appendChild(span);
+        return false;
+    }
+}
+const divExposition= document.getElementById("DivExposition");
+function regexExposition() {
+    const valueExposition = selectExposition.value;
+    if (valueExposition) {
+        newPlant.exposition = valueExposition;
+        divExposition.querySelector("span")?.remove();
+        return true;
+    } else {
+        divExposition.querySelector("span")?.remove();
+        const span = document.createElement("span");
+        span.textContent = "choisir un exposition";
+        span.style.color = "red";
+        divExposition.appendChild(span);
+        return false;
+    }
+}
+const divWatering = document.getElementById("DivWatering");
+function regexWatering() {
+    const valueWateing = selectWatering.value;
+    if (valueWateing) {
+        newPlant.watering = valueWateing;
+        divWatering.querySelector("span")?.remove();
+        return true;
+    } else {
+        divWatering.querySelector("span")?.remove();
+        const span = document.createElement("span");
+        span.textContent = "choisir un arrosage";
+        span.style.color = "red";
+        divWatering.appendChild(span);
+        return false;
+    }
+}
+function RegexModal() {
+    const nom = regexNom();
+    const quantity = regexQuantity();
+    const price = regexPrice();
+    const image = regexImage();
+    const categorie = regexCategorie();
+    const exposition = regexExposition();
+    const watering = regexWatering();
+
+    return nom && price && image && categorie && watering && quantity && exposition;
+}
+
 
 
 

@@ -1,28 +1,28 @@
 import plants from "../data/plants.js";
 // console.log(plants);
 function modificationSwal() {
-        Swal.fire({
-            title: "Modification réussie !",
-            icon: "success",
-            confirmButtonText: "Annuler",
-            confirmButtonColor: "#394832"
-        });
+    Swal.fire({
+        title: "Modification réussie !",
+        icon: "success",
+        confirmButtonText: "Annuler",
+        confirmButtonColor: "#394832"
+    });
 }
 function supprimerSwal() {
-        Swal.fire({
-            title: "Suppression réussie !",
-            icon: "success",
-            confirmButtonText: "Annuler",
-            confirmButtonColor: "#394832"
-        });
+    Swal.fire({
+        title: "Suppression réussie !",
+        icon: "success",
+        confirmButtonText: "Annuler",
+        confirmButtonColor: "#394832"
+    });
 }
 function ajouterSwal() {
-        Swal.fire({
-            title: "ajouter réussie !",
-            icon: "success",
-            confirmButtonText: "Annuler",
-            confirmButtonColor: "#394832"
-        });
+    Swal.fire({
+        title: "ajouter réussie !",
+        icon: "success",
+        confirmButtonText: "Annuler",
+        confirmButtonColor: "#394832"
+    });
 }
 const dataPlants = plants;
 // console.log(dataPlants);
@@ -202,8 +202,8 @@ formEditPlant.addEventListener("submit", (e) => {
     if (!RegexModal()) {
         return;
     }
-    const ValuePlant = dataPlants.find((plant) => plant.id == valueIdEdit); 
-    if (!ValuePlant) return;   
+    const ValuePlant = dataPlants.find((plant) => plant.id == valueIdEdit);
+    if (!ValuePlant) return;
     ValuePlant.name = inputName.value;
     ValuePlant.image = inputImage.value;
     ValuePlant.category = selectCategory.value;
@@ -308,7 +308,7 @@ function regexCategorie() {
         return false;
     }
 }
-const divExposition= document.getElementById("DivExposition");
+const divExposition = document.getElementById("DivExposition");
 function regexExposition() {
     const valueExposition = selectExposition.value;
     if (valueExposition) {
@@ -349,6 +349,80 @@ function RegexModal() {
 
     return nom && price && image && categorie && watering && quantity && exposition;
 }
+const Divsort = document.querySelector("#Divsort");
+const VALUE_OPTIONS_SORT = {
+    nameCroissant: "name-cr",
+    nameDecroissant: "name-desc",
+    prixCroissant: "price-cr",
+    prixDecroissant: "price-desc",
+    quantityCroissant: "quantity-cr",
+    quantityDecroissant: "quantity-desc"
+}
+function afficherSelectSort() {
+    Divsort.innerHTML = `
+                <select id="sortSelect"
+                    class="w-full px-3 py-3 text-sm sm:px-4 sm:text-base bg-white border border-[#E5DCCF] rounded-lg text-[#394832]">
+                    <option value="">Trier par</option>
+                    <option value="${VALUE_OPTIONS_SORT.nameCroissant}">Nom (A-Z)</option>
+                    <option value="${VALUE_OPTIONS_SORT.nameDecroissant}">Nom (Z-A)</option>
+                    <option value="${VALUE_OPTIONS_SORT.prixCroissant}">Prix (croissant)</option>
+                    <option value="${VALUE_OPTIONS_SORT.prixDecroissant}">Prix (décroissant)</option>
+                    <option value="${VALUE_OPTIONS_SORT.quantityCroissant}">Quantité (croissante)</option>
+                    <option value="${VALUE_OPTIONS_SORT.quantityDecroissant}">Quantité (décroissante)</option>
+                </select>
+    `
+}
+afficherSelectSort();
+const sortSelect = document.querySelector("#sortSelect");
+// console.log(sortSelect);
+function sortPlants() {
+    const valueSelectSort = sortSelect.value;
+    // console.log(valueSelectSort);
+    switch (valueSelectSort) {
+        case VALUE_OPTIONS_SORT.nameCroissant:
+            dataPlants.sort((a, b) => a.name.localeCompare(b.name));
+            // console.log(dataPlants);
+            AfficherPlantes(dataPlants);
+            AfficherStatistique(dataPlants);
+
+            break;
+        case VALUE_OPTIONS_SORT.nameDecroissant:
+            dataPlants.sort((a, b) => b.name.localeCompare(a.name));
+            AfficherPlantes(dataPlants);
+            AfficherStatistique(dataPlants);
+
+            break;
+        case VALUE_OPTIONS_SORT.prixCroissant:
+            dataPlants.sort((a, b) => a.price - b.price);
+            AfficherPlantes(dataPlants);
+            AfficherStatistique(dataPlants);
+
+            break;
+        case VALUE_OPTIONS_SORT.prixDecroissant:
+            dataPlants.sort((a, b) => b.price - a.price);
+            AfficherPlantes(dataPlants);
+            AfficherStatistique(dataPlants);
+
+            break;
+        case VALUE_OPTIONS_SORT.quantityCroissant:
+            dataPlants.sort((a, b) => a.quantity - b.quantity);
+            AfficherPlantes(dataPlants);
+            AfficherStatistique(dataPlants);
+
+            break;
+        case VALUE_OPTIONS_SORT.quantityDecroissant:
+            dataPlants.sort((a, b) => b.quantity - a.quantity);
+            AfficherPlantes(dataPlants);
+            AfficherStatistique(dataPlants);
+
+            break;
+    }
+
+}
+sortSelect.addEventListener("change", sortPlants)
+
+
+
 
 
 

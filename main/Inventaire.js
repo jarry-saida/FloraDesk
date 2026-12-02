@@ -1,5 +1,29 @@
 import plants from "../data/plants.js";
 // console.log(plants);
+function modificationSwal() {
+        Swal.fire({
+            title: "Modification réussie !",
+            icon: "success",
+            confirmButtonText: "Annuler",
+            confirmButtonColor: "#394832"
+        });
+}
+function supprimerSwal() {
+        Swal.fire({
+            title: "Suppression réussie !",
+            icon: "success",
+            confirmButtonText: "Annuler",
+            confirmButtonColor: "#394832"
+        });
+}
+function ajouterSwal() {
+        Swal.fire({
+            title: "ajouter réussie !",
+            icon: "success",
+            confirmButtonText: "Annuler",
+            confirmButtonColor: "#394832"
+        });
+}
 const dataPlants = plants;
 // console.log(dataPlants);
 const spanTotalReferences = document.querySelector("#totalReferences");
@@ -140,6 +164,7 @@ btnConfirmDelete.addEventListener("click", () => {
     dataPlants.splice(index, 1);
     // console.log("newdata " ,dataPlants);
     modalDelete.close();
+    supprimerSwal();
     AfficherStatistique(dataPlants);
     AfficherPlantes(dataPlants);
 });
@@ -164,8 +189,9 @@ function AjouterPlant() {
         price: Number(inputPrice.value),
         image: inputImage.value
     };
-    console.log(newPlant);
+    // console.log(newPlant);
     dataPlants.push(newPlant);
+    ajouterSwal();
     AfficherPlantes(dataPlants);
     AfficherStatistique(dataPlants);
     modalEditPlant.close();
@@ -186,6 +212,7 @@ formEditPlant.addEventListener("submit", (e) => {
     ValuePlant.quantity = Number(inputQuantity.value);
     ValuePlant.price = Number(inputPrice.value);
     // console.log(ValuePlant);
+    modificationSwal();
     AfficherPlantes(dataPlants);
     AfficherStatistique(dataPlants);
     modalEditPlant.close();
@@ -322,6 +349,7 @@ function RegexModal() {
 
     return nom && price && image && categorie && watering && quantity && exposition;
 }
+
 
 
 

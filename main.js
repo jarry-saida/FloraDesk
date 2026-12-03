@@ -1,6 +1,6 @@
 import {dataPlants,AfficherPlantes,AfficherStatistique,
         supprimerSwal,modificationSwal,AjouterPlant,sortPlants,
-        afficherSelectSort,RegexModal,filtrerPlantCategorie,filterSelect,searchInput,searchPlantName }
+        afficherSelectSort,RegexModal,filtrerPlantCategorie,filterSelect,searchInput,searchPlantName,afficherPlantesFiltrees }
 from "./ui/Inventaire.js";
 // console.log(plants);
 AfficherStatistique(dataPlants);
@@ -107,10 +107,10 @@ afficherSelectSort();
 const sortSelect = document.querySelector("#sortSelect");
 // console.log(sortSelect);
 sortSelect.addEventListener("change", ()=>{
-    sortPlants();
-    AfficherPlantes(dataPlants);
+    afficherPlantesFiltrees();
 });
-filterSelect.addEventListener("change",filtrerPlantCategorie);
-searchInput.addEventListener("input",searchPlantName);
+filterSelect.addEventListener("change",afficherPlantesFiltrees);
+searchInput.addEventListener("input",afficherPlantesFiltrees);
+
 
 

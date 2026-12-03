@@ -1,7 +1,10 @@
+import villesMaroc from "./data/villesMaroc.js";
 import {dataPlants,AfficherPlantes,AfficherStatistique,
-        supprimerSwal,modificationSwal,AjouterPlant,sortPlants,
-        afficherSelectSort,RegexModal,filtrerPlantCategorie,filterSelect,searchInput,searchPlantName,afficherPlantesFiltrees }
+        supprimerSwal,modificationSwal,AjouterPlant,
+        afficherSelectSort,RegexModal,filterSelect,searchInput,afficherPlantesFiltrees }
 from "./ui/Inventaire.js";
+import {afficherSelectVille,selectVille} from "./ui/weather.js"
+import getData from "./API/weatherApi.js"
 // console.log(plants);
 AfficherStatistique(dataPlants);
 AfficherPlantes(dataPlants);
@@ -115,6 +118,23 @@ sortSelect.addEventListener("change", ()=>{
 });
 filterSelect.addEventListener("change",afficherPlantesFiltrees);
 searchInput.addEventListener("input",afficherPlantesFiltrees);
+afficherSelectVille();
+const BtnSearchVille = document.querySelector("#searchVille");
+// console.log(BtnSearchVille);
+BtnSearchVille.addEventListener("click",async ()=>{
+    const valueSelectVille = selectVille.value;
+    // console.log(valueSelectVille);
+    const villeSelect = villesMaroc.find((ville) => valueSelectVille == ville.id);
+    // console.log(villeSelect);
+    const latitudeValue = villeSelect.latitude;
+    const longitudeValue = villeSelect.longitude;
+    const data = await getData(latitudeValue, longitudeValue);
+    console.log(data);
+    const temperature = data.current.apparent_temperature;
+    // console.log(temperature);
+    
+    
+    
 
-
+});
 

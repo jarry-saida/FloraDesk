@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="./output.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script type="module" src="/main.js"></script>
     <title>FloraDesk</title>
@@ -89,17 +90,14 @@
                 Météo
             </h2>
 
-            <div class="flex flex-col gap-6 px-6 py-4 sm:gap-4 md:flex-row md:items-end">
+            <div id="divSearchVille" class="flex flex-col gap-6 px-6 py-4 sm:gap-4 md:flex-row md:items-end">
 
-                <div class="flex flex-col gap-4 flex-1 min-w-0 ">
+                <div id="divSelect" class="flex flex-col gap-4 flex-1 min-w-0 ">
+                    <select id="selectVille"
+                        class="w-full px-3 py-3 text-sm sm:px-4 sm:text-base bg-white border border-[#E5DCCF] rounded-lg text-[#394832]">
+                        <option value="">Choisir une ville</option>
 
-                    <label for="villeInput" class="text-sm text-[#394832] sm:text-base">
-                        Ville
-                    </label>
-
-                    <input type="text" id="villeInput" placeholder="Ex : Agadir"
-                        class="w-full px-3 py-3 text-sm sm:text-base border border-[#E5DCCF] rounded-lg">
-
+                    </select>
                 </div>
 
                 <button type="button" id="searchVille"

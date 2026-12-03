@@ -98,8 +98,6 @@ export function AfficherPlantes(dataPlants) {
     }
 
 }
-const modalDelete = document.querySelector("#modalDelete");
-// console.log(modalDelete);
 const modalEditPlant = document.querySelector("#modalEditPlant");
 // console.log(modalEditPlant);
 const inputName = document.querySelector("#editPlantName");

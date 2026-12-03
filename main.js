@@ -48,12 +48,16 @@ document.addEventListener("click", (e) => {
         // console.log(ValuePlant.name);
         // console.log(ValuePlant.image);
         inputName.value = ValuePlant.name;
+        inputName.readOnly = true;
         inputImage.value = ValuePlant.image;
+        inputImage.readOnly = true;
         selectCategory.value = ValuePlant.category;
         selectExposition.value = ValuePlant.exposition;
+        selectExposition.disabled = true;
         selectWatering.value = ValuePlant.watering;
+        selectWatering.disabled = true;
         inputQuantity.value = ValuePlant.quantity;
-        inputPrice.value = ValuePlant.price;
+        inputPrice.value = ValuePlant.price;   
     }
 });
 const btnConfirmDelete = document.querySelector("#confirmDelete");

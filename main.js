@@ -1,6 +1,6 @@
 import {dataPlants,AfficherPlantes,AfficherStatistique,
         supprimerSwal,modificationSwal,AjouterPlant,sortPlants,
-        afficherSelectSort,RegexModal,filtrerPlantCategorie,filterSelect,searchInput,searchPlantName }
+        afficherSelectSort,RegexModal,filtrerPlantCategorie,filterSelect,searchInput,searchPlantName,afficherPlantesFiltrees }
 from "./ui/Inventaire.js";
 // console.log(plants);
 AfficherStatistique(dataPlants);
@@ -48,12 +48,16 @@ document.addEventListener("click", (e) => {
         // console.log(ValuePlant.name);
         // console.log(ValuePlant.image);
         inputName.value = ValuePlant.name;
+        inputName.readOnly = true;
         inputImage.value = ValuePlant.image;
+        inputImage.readOnly = true;
         selectCategory.value = ValuePlant.category;
         selectExposition.value = ValuePlant.exposition;
+        selectExposition.disabled = true;
         selectWatering.value = ValuePlant.watering;
+        selectWatering.disabled = true;
         inputQuantity.value = ValuePlant.quantity;
-        inputPrice.value = ValuePlant.price;
+        inputPrice.value = ValuePlant.price;   
     }
 });
 const btnConfirmDelete = document.querySelector("#confirmDelete");
@@ -107,10 +111,10 @@ afficherSelectSort();
 const sortSelect = document.querySelector("#sortSelect");
 // console.log(sortSelect);
 sortSelect.addEventListener("change", ()=>{
-    sortPlants();
-    AfficherPlantes(dataPlants);
+    afficherPlantesFiltrees();
 });
-filterSelect.addEventListener("change",filtrerPlantCategorie);
-searchInput.addEventListener("input",searchPlantName);
+filterSelect.addEventListener("change",afficherPlantesFiltrees);
+searchInput.addEventListener("input",afficherPlantesFiltrees);
+
 
 

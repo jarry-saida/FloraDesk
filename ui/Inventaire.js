@@ -98,8 +98,6 @@ export function AfficherPlantes(dataPlants) {
     }
 
 }
-const modalDelete = document.querySelector("#modalDelete");
-// console.log(modalDelete);
 const modalEditPlant = document.querySelector("#modalEditPlant");
 // console.log(modalEditPlant);
 const inputName = document.querySelector("#editPlantName");
@@ -292,56 +290,76 @@ export function afficherSelectSort() {
                 </select>
     `
 }
-export function sortPlants() {
+export function sortPlants(plants) {
     const valueSelectSort = sortSelect.value;
     // console.log(valueSelectSort);
     switch (valueSelectSort) {
         case VALUE_OPTIONS_SORT.nameCroissant:
-            dataPlants.sort((a, b) => a.name.localeCompare(b.name));
+            plants.sort((a, b) => a.name.localeCompare(b.name));
             // console.log(dataPlants);
             break;
         case VALUE_OPTIONS_SORT.nameDecroissant:
-            dataPlants.sort((a, b) => b.name.localeCompare(a.name));
+            plants.sort((a, b) => b.name.localeCompare(a.name));
             break;
         case VALUE_OPTIONS_SORT.prixCroissant:
-            dataPlants.sort((a, b) => a.price - b.price);
+            plants.sort((a, b) => a.price - b.price);
             break;
         case VALUE_OPTIONS_SORT.prixDecroissant:
-            dataPlants.sort((a, b) => b.price - a.price);
+            plants.sort((a, b) => b.price - a.price);
             break;
         case VALUE_OPTIONS_SORT.quantityCroissant:
-            dataPlants.sort((a, b) => a.quantity - b.quantity);
+            plants.sort((a, b) => a.quantity - b.quantity);
             break;
         case VALUE_OPTIONS_SORT.quantityDecroissant:
-            dataPlants.sort((a, b) => b.quantity - a.quantity);
+            plants.sort((a, b) => b.quantity - a.quantity);
             break;
     }
-
+    return plants;
 }
 export const filterSelect = document.querySelector("#categoryFilter");
 // console.log(filterSelect);
-export function filtrerPlantCategorie() {
+export function filtrerPlantCategorie(plants) {
     const valueSelect = filterSelect.value;
     // console.log(valueSelect);
-    const plantsFiltre = dataPlants.filter((plant) => plant.category == valueSelect);
+    if (valueSelect === "") {
+        return plants;
+    }
+    const plantsCategorie = plants.filter((plant) => plant.category == valueSelect);
     // console.log(plantsFiltre);
-    AfficherPlantes(plantsFiltre);
-    AfficherStatistique(plantsFiltre);
+    // AfficherPlantes(plantsFiltre);
+    // AfficherStatistique(plantsFiltre);
+    return plantsCategorie;
 }
 export const searchInput = document.querySelector("#searchInput");
 // console.log(searchInput);
-export function searchPlantName() {
+export function searchPlantName(plants) {
     const valueInput = searchInput.value.toLowerCase();
     // console.log(valueInput);
-    const plantsFiltre = dataPlants.filter((plant) => plant.name.toLowerCase().includes(valueInput) || plant.scientificName.toLowerCase().includes(valueInput));
+    const plantsSearch = plants.filter((plant) => plant.name.toLowerCase().includes(valueInput) || plant.scientificName.toLowerCase().includes(valueInput));
+     if (valueInput === "") {
+        return plants;
+    } 
     // console.log(plantsFiltre);
-    if (plantsFiltre.length == 0) {
+    // if (plantsFiltre.length == 0) {
+    //     const emptyState = document.querySelector("#emptyState");
+    //     emptyState.hidden = false;
+    // }
+    // AfficherPlantes(plantsFiltre);
+    // AfficherStatistique(plantsFiltre);
+
+    return plantsSearch;
+}
+export function afficherPlantesFiltrees() {
+    let plants = [...dataPlants];
+    plants = searchPlantName(plants);
+    plants = filtrerPlantCategorie(plants);
+    plants = sortPlants(plants);
+    AfficherPlantes(plants);
+    AfficherStatistique(plants);
+    if (plants.length == 0) {
         const emptyState = document.querySelector("#emptyState");
         emptyState.hidden = false;
     }
-    AfficherPlantes(plantsFiltre);
-    AfficherStatistique(plantsFiltre);
-
 }
 
 

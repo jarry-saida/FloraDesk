@@ -121,17 +121,44 @@ searchInput.addEventListener("input",afficherPlantesFiltrees);
 afficherSelectVille();
 const BtnSearchVille = document.querySelector("#searchVille");
 // console.log(BtnSearchVille);
+const titreVille = document.querySelector("#villeTitre");
+const elementTemperature = document.querySelector("#température");
+const elementVent = document.querySelector("#vent");
+const elementPrécipitations = document.querySelector("#précipitations");
+const elementRisque = document.querySelector("#risque");
+// console.log(titreVille,elementPrécipitations,elementRisque,elementTemperature,elementVent);
 BtnSearchVille.addEventListener("click",async ()=>{
     const valueSelectVille = selectVille.value;
     // console.log(valueSelectVille);
     const villeSelect = villesMaroc.find((ville) => valueSelectVille == ville.id);
     // console.log(villeSelect);
+    titreVille.textContent = `${villeSelect.name} , Maroc`
     const latitudeValue = villeSelect.latitude;
     const longitudeValue = villeSelect.longitude;
     const data = await getData(latitudeValue, longitudeValue);
     console.log(data);
-    const temperature = data.current.apparent_temperature;
-    // console.log(temperature);
+    const temperatureValue = data.current.temperature_2m;
+    // console.log(temperatureValue);
+    const uniteTemperature = data.current_units.apparent_temperature;
+    elementTemperature.textContent = `${temperatureValue} ${uniteTemperature}`;
+    const ventValue = data.current.wind_speed_10m;
+    // console.log(ventValue);
+    const uniteVent = data.current_units.wind_speed_10m;
+    elementVent.textContent = `${ventValue} ${uniteVent}`;
+    const précipitationsValue = data.current.precipitation;
+    // console.log(précipitationsValue);
+    const unitePrécipitations = data.current_units.precipitation;
+    elementPrécipitations.textContent = `${précipitationsValue} ${unitePrécipitations}`;
+    const risqueValue = data.current.relative_humidity_2m;
+    // console.log(risqueValue);
+    const uniteRisque = data.current_units.relative_humidity_2m;
+    elementRisque.textContent = `${risqueValue} ${uniteRisque}`;
+
+
+
+    
+    
+
     
     
     

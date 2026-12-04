@@ -129,12 +129,13 @@ const elementVent = document.querySelector("#vent");
 const elementPrécipitations = document.querySelector("#précipitations");
 const elementRisque = document.querySelector("#risque");
 // console.log(titreVille,elementPrécipitations,elementRisque,elementTemperature,elementVent);
-const divWeatherResult = document.querySelector("#weatherResult");
-console.log(divWeatherResult);
-
+const divInfoVille = document.querySelector("#divInfoVille");
+// console.log(divWeatherResult);
+const divErrorMessage = document.getElementById("errorMessage");
+// console.log(divErrorMessage);
 BtnSearchVille.addEventListener("click", async () => {
     const valueSelectVille = selectVille.value;
-    // console.log(valueSelectVille);
+    // // console.log(valueSelectVille);
     if (valueSelectVille == "") {
         titreVille.textContent = "Aucune ville choisie";
         elementTemperature.textContent = `---`;
@@ -167,12 +168,21 @@ BtnSearchVille.addEventListener("click", async () => {
         elementVent.textContent = `${ventValue} ${uniteVent}`;
         elementPrécipitations.textContent = `${précipitationsValue} ${unitePrécipitations}`;
         elementRisque.textContent = `${risqueValue} ${uniteRisque}`;
-
     } catch (error) {
 
         console.error("Erreur :", error);
         titreVille.textContent = `Erreur lors du chargement de la météo`;
-
+        divInfoVille.hidden = true;
+        divErrorMessage.classList.remove("hidden");
+        // console.log(divErrorMessage);
     }
 });
+const btnRéessayer = document.getElementById("btnRéessayer");
+btnRéessayer.addEventListener("click",()=>{
+    divInfoVille.hidden = false;
+    divErrorMessage.classList.add("hidden");
+    AfficherPlantes(dataPlants);
+    AfficherStatistique(dataPlants);
+});
+
 

@@ -5,7 +5,7 @@ import {
     afficherSelectSort, RegexModal, filterSelect, searchInput, afficherPlantesFiltrees
 }
     from "./ui/Inventaire.js";
-import { afficherSelectVille, selectVille } from "./ui/weather.js"
+import { afficherSelectVille, selectVille, donnerConseil } from "./ui/weather.js"
 import getData from "./API/weatherApi.js"
 // console.log(plants);
 AfficherStatistique(dataPlants);
@@ -129,6 +129,8 @@ const elementVent = document.querySelector("#vent");
 const elementPrécipitations = document.querySelector("#précipitations");
 const elementRisque = document.querySelector("#risque");
 // console.log(titreVille,elementPrécipitations,elementRisque,elementTemperature,elementVent);
+const elementConseil = document.getElementById("conseil");
+console.log(elementConseil);
 const divInfoVille = document.querySelector("#divInfoVille");
 // console.log(divWeatherResult);
 const divErrorMessage = document.getElementById("errorMessage");
@@ -142,6 +144,7 @@ BtnSearchVille.addEventListener("click", async () => {
         elementVent.textContent = `---`;
         elementPrécipitations.textContent = `---`;
         elementRisque.textContent = `---`;
+        elementConseil.textContent = "---"
         return;
     }
     try {
@@ -163,6 +166,8 @@ BtnSearchVille.addEventListener("click", async () => {
         const risqueValue = data.current.relative_humidity_2m;
         // console.log(risqueValue);
         const uniteRisque = data.current_units.relative_humidity_2m;
+        const conseil = donnerConseil(temperatureValue,ventValue,précipitationsValue);
+        elementConseil.textContent = conseil;
         titreVille.textContent = `${villeSelect.name} , Maroc`
         elementTemperature.textContent = `${temperatureValue} ${uniteTemperature}`;
         elementVent.textContent = `${ventValue} ${uniteVent}`;
@@ -178,7 +183,7 @@ BtnSearchVille.addEventListener("click", async () => {
     }
 });
 const btnRéessayer = document.getElementById("btnRéessayer");
-btnRéessayer.addEventListener("click",()=>{
+btnRéessayer.addEventListener("click", () => {
     divInfoVille.hidden = false;
     divErrorMessage.classList.add("hidden");
     AfficherPlantes(dataPlants);

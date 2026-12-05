@@ -5,8 +5,7 @@ import {
     afficherSelectSort, RegexModal, filterSelect, searchInput, afficherPlantesFiltrees
 }
     from "./ui/Inventaire.js";
-import { afficherSelectVille, selectVille, donnerConseil } from "./ui/weather.js"
-import getData from "./API/weatherApi.js"
+import { afficherSelectVille, selectVille, donnerConseil ,afficherMeteoApi,divErrorMessage} from "./ui/weather.js"
 // console.log(plants);
 AfficherStatistique(dataPlants);
 AfficherPlantes(dataPlants);
@@ -123,71 +122,16 @@ searchInput.addEventListener("input", afficherPlantesFiltrees);
 afficherSelectVille();
 const BtnSearchVille = document.querySelector("#searchVille");
 // console.log(BtnSearchVille);
-const titreVille = document.querySelector("#villeTitre");
-const elementTemperature = document.querySelector("#température");
-const elementVent = document.querySelector("#vent");
-const elementPrécipitations = document.querySelector("#précipitations");
-const elementRisque = document.querySelector("#risque");
-// console.log(titreVille,elementPrécipitations,elementRisque,elementTemperature,elementVent);
-const elementConseil = document.getElementById("conseil");
-console.log(elementConseil);
-const divInfoVille = document.querySelector("#divInfoVille");
-// console.log(divWeatherResult);
-const divErrorMessage = document.getElementById("errorMessage");
-// console.log(divErrorMessage);
-BtnSearchVille.addEventListener("click", async () => {
-    const valueSelectVille = selectVille.value;
-    // // console.log(valueSelectVille);
-    if (valueSelectVille == "") {
-        titreVille.textContent = "Aucune ville choisie";
-        elementTemperature.textContent = `---`;
-        elementVent.textContent = `---`;
-        elementPrécipitations.textContent = `---`;
-        elementRisque.textContent = `---`;
-        elementConseil.textContent = "---"
-        return;
-    }
-    try {
-        const villeSelect = villesMaroc.find((ville) => valueSelectVille == ville.id);
-        // console.log(villeSelect);
-        const latitudeValue = villeSelect.latitude;
-        const longitudeValue = villeSelect.longitude;
-        const data = await getData(latitudeValue, longitudeValue);
-        // console.log(data);
-        const temperatureValue = data.current.temperature_2m;
-        // console.log(temperatureValue);
-        const uniteTemperature = data.current_units.temperature_2m;
-        const ventValue = data.current.wind_speed_10m;
-        // console.log(ventValue);
-        const uniteVent = data.current_units.wind_speed_10m;
-        const précipitationsValue = data.current.precipitation;
-        // console.log(précipitationsValue);
-        const unitePrécipitations = data.current_units.precipitation;
-        const risqueValue = data.current.relative_humidity_2m;
-        // console.log(risqueValue);
-        const uniteRisque = data.current_units.relative_humidity_2m;
-        const conseil = donnerConseil(temperatureValue,ventValue,précipitationsValue);
-        elementConseil.textContent = conseil;
-        titreVille.textContent = `${villeSelect.name} , Maroc`
-        elementTemperature.textContent = `${temperatureValue} ${uniteTemperature}`;
-        elementVent.textContent = `${ventValue} ${uniteVent}`;
-        elementPrécipitations.textContent = `${précipitationsValue} ${unitePrécipitations}`;
-        elementRisque.textContent = `${risqueValue} ${uniteRisque}`;
-    } catch (error) {
 
-        console.error("Erreur :", error);
-        titreVille.textContent = `Erreur lors du chargement de la météo`;
-        divInfoVille.hidden = true;
-        divErrorMessage.classList.remove("hidden");
-        // console.log(divErrorMessage);
-    }
-});
+
+
+
+
+BtnSearchVille.addEventListener("click",afficherMeteoApi);
 const btnRéessayer = document.getElementById("btnRéessayer");
 btnRéessayer.addEventListener("click", () => {
-    divInfoVille.hidden = false;
-    divErrorMessage.classList.add("hidden");
-    AfficherPlantes(dataPlants);
-    AfficherStatistique(dataPlants);
+    
+    afficherMeteoApi();
 });
 
 

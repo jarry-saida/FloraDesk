@@ -16,7 +16,7 @@ const elementPrécipitations = document.querySelector("#précipitations");
 const elementRisque = document.querySelector("#risque");
 // console.log(titreVille,elementPrécipitations,elementRisque,elementTemperature,elementVent);
 const elementConseil = document.getElementById("conseil");
-console.log(elementConseil);
+// console.log(elementConseil)
 const divInfoVille = document.querySelector("#divInfoVille");
 // console.log(divWeatherResult);
 export const divErrorMessage = document.getElementById("errorMessage");

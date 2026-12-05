@@ -1,11 +1,10 @@
-import villesMaroc from "./data/villesMaroc.js";
 import {
     dataPlants, AfficherPlantes, AfficherStatistique,
     supprimerSwal, modificationSwal, AjouterPlant,
     afficherSelectSort, RegexModal, filterSelect, searchInput, afficherPlantesFiltrees
 }
     from "./ui/Inventaire.js";
-import { afficherSelectVille, selectVille, donnerConseil ,afficherMeteoApi,divErrorMessage} from "./ui/weather.js"
+import { afficherSelectVille,afficherMeteoApi} from "./ui/weather.js"
 // console.log(plants);
 AfficherStatistique(dataPlants);
 AfficherPlantes(dataPlants);
@@ -122,15 +121,9 @@ searchInput.addEventListener("input", afficherPlantesFiltrees);
 afficherSelectVille();
 const BtnSearchVille = document.querySelector("#searchVille");
 // console.log(BtnSearchVille);
-
-
-
-
-
 BtnSearchVille.addEventListener("click",afficherMeteoApi);
 const btnRéessayer = document.getElementById("btnRéessayer");
 btnRéessayer.addEventListener("click", () => {
-    
     afficherMeteoApi();
 });
 

@@ -278,7 +278,8 @@ export const VALUE_OPTIONS_SORT = {
 }
 export function afficherSelectSort() {
     Divsort.innerHTML = `
-                <select id="sortSelect"
+                <label for="sortSelect">Trier les plantes</label>
+                <select id="sortSelect" 
                     class="w-full px-3 py-3 text-sm sm:px-4 sm:text-base bg-white border border-[#E5DCCF] rounded-lg text-[#394832]">
                     <option value="">Trier par</option>
                     <option value="${VALUE_OPTIONS_SORT.nameCroissant}">Nom (A-Z)</option>
@@ -325,9 +326,7 @@ export function filtrerPlantCategorie(plants) {
         return plants;
     }
     const plantsCategorie = plants.filter((plant) => plant.category == valueSelect);
-    // console.log(plantsFiltre);
-    // AfficherPlantes(plantsFiltre);
-    // AfficherStatistique(plantsFiltre);
+
     return plantsCategorie;
 }
 export const searchInput = document.querySelector("#searchInput");
@@ -336,17 +335,9 @@ export function searchPlantName(plants) {
     const valueInput = searchInput.value.toLowerCase();
     // console.log(valueInput);
     const plantsSearch = plants.filter((plant) => plant.name.toLowerCase().includes(valueInput) || plant.scientificName.toLowerCase().includes(valueInput));
-     if (valueInput === "") {
+    if (valueInput === "") {
         return plants;
-    } 
-    // console.log(plantsFiltre);
-    // if (plantsFiltre.length == 0) {
-    //     const emptyState = document.querySelector("#emptyState");
-    //     emptyState.hidden = false;
-    // }
-    // AfficherPlantes(plantsFiltre);
-    // AfficherStatistique(plantsFiltre);
-
+    }
     return plantsSearch;
 }
 export function afficherPlantesFiltrees() {
@@ -356,9 +347,12 @@ export function afficherPlantesFiltrees() {
     plants = sortPlants(plants);
     AfficherPlantes(plants);
     AfficherStatistique(plants);
-    if (plants.length == 0) {
-        const emptyState = document.querySelector("#emptyState");
+    const emptyState = document.querySelector("#emptyState");
+
+    if (plants.length === 0) {
         emptyState.hidden = false;
+    } else {
+        emptyState.hidden = true;
     }
 }
 

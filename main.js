@@ -5,7 +5,7 @@ import {
     afficherSelectSort, RegexModal, filterSelect, searchInput, afficherPlantesFiltrees
 }
     from "./ui/Inventaire.js";
-import { afficherSelectVille, selectVille, donnerConseil ,afficherMeteoApi,divErrorMessage} from "./ui/weather.js"
+import { afficherSelectVille,afficherMeteoApi} from "./ui/weather.js"
 // console.log(plants);
 AfficherStatistique(dataPlants);
 AfficherPlantes(dataPlants);
@@ -130,7 +130,6 @@ const BtnSearchVille = document.querySelector("#searchVille");
 BtnSearchVille.addEventListener("click",afficherMeteoApi);
 const btnRéessayer = document.getElementById("btnRéessayer");
 btnRéessayer.addEventListener("click", () => {
-    
     afficherMeteoApi();
 });
 

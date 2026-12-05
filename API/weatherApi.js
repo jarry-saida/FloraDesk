@@ -1,7 +1,5 @@
 
 async function getData(latitude, longitude) {
-
-
     const params = {
         params: {
             latitude,

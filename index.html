@@ -52,7 +52,7 @@
                         Nombre total de références
                     </p>
 
-                    <span id="totalReferences" class="text-2xl text-[#394832] sm:text-3xl">
+                    <span id="totalReferences" aria-live="polite" class="text-2xl text-[#394832] sm:text-3xl">
                         0
                     </span>
                 </div>
@@ -63,7 +63,7 @@
                         Quantité d'unités en stock
                     </p>
 
-                    <span id="totalQuantity" class="text-2xl text-[#394832] sm:text-3xl">
+                    <span id="totalQuantity" aria-live="polite" class="text-2xl text-[#394832] sm:text-3xl">
                         0
                     </span>
                 </div>
@@ -74,7 +74,7 @@
                         Valeur totale de l'inventaire
                     </p>
 
-                    <span id="totalValue" class="text-2xl text-[#394832] sm:text-3xl">
+                    <span id="totalValue" aria-live="polite" class="text-2xl text-[#394832] sm:text-3xl">
                         0 DH
                     </span>
                 </div>
@@ -93,6 +93,7 @@
             <div id="divSearchVille" class="flex flex-col gap-6 px-6 py-4 sm:gap-4 md:flex-row md:items-end">
 
                 <div id="divSelect" class="flex flex-col gap-4 flex-1 min-w-0 ">
+                    <label for="selectVille">Choisir une ville</label>
                     <select id="selectVille"
                         class="w-full px-3 py-3 text-sm sm:px-4 sm:text-base bg-white border border-[#E5DCCF] rounded-lg text-[#394832]">
                         <option value="">Choisir une ville</option>
@@ -105,12 +106,15 @@
                     Chercher
                 </button>
 
+
+
             </div>
 
 
             <div id="weatherResult" class="flex flex-col gap-3 sm:gap-4 mt-4">
 
-                <div id="errorMessage" class="hidden mt-4 bg-red-50 border border-red-200 rounded-lg p-4">
+                <div id="errorMessage" aria-live="assertive"
+                    class="hidden mt-4 bg-red-50 border border-red-200 rounded-lg p-4">
 
                     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
 
@@ -124,14 +128,15 @@
                             </p>
                         </div>
 
-                        <button id="btnRéessayer" class="bg-red-600 hover:bg-red-700 text-red-950  px-5 py-2 rounded-lg ">
+                        <button id="btnRéessayer"
+                            class="bg-red-600 hover:bg-red-700 text-red-950  px-5 py-2 rounded-lg ">
                             Réessayer
                         </button>
 
                     </div>
                 </div>
 
-                <div class="mt-7" id="divInfoVille">
+                <div class="mt-7" id="divInfoVille" aria-live="polite">
 
                     <h3 id="villeTitre" class="text-lg sm:text-xl font-bold text-black">
                         Aucune ville choisie
@@ -174,7 +179,7 @@
 
                     <p class="text-green-900 text-sm sm:text-base">
                         <span class="font-bold">Conseil d'entretien :</span>
-                        <span id="conseil">---</span>
+                        <span id="conseil" aria-live="polite">---</span>
                     </p>
 
                 </div>
@@ -187,17 +192,17 @@
         <h2 class="text-xl px-6 py-4 text-[#394832] mb-4 sm:text-2xl sm:mb-6" id="Inventaire">Inventaire</h2>
 
         <section id="searchSection"
-            class="flex px-6 py-4 flex-col gap-6 mb-6 sm:gap-4 md:flex-row md:flex-wrap md:mb-8 lg:flex-nowrap">
+            class="flex  px-6 py-4 flex-col gap-6 mb-6 sm:gap-4 md:flex-row md:flex-wrap md:mb-8 lg:flex-nowrap">
 
             <div id="search" class="w-full min-w-0 md:flex-2">
-
+                <label for="searchInput">Rechercher une plante</label>
                 <input type="text" id="searchInput" placeholder="Rechercher par nom commun ou scientifique..."
                     class="w-full px-3 py-3 text-sm sm:px-4 sm:text-base bg-white border border-[#E5DCCF] rounded-lg">
 
             </div>
 
             <div id="filter" class="w-full min-w-0 md:flex-1 md:min-w-180px">
-
+                <label for="categoryFilter">Filtrer par catégorie</label>
                 <select id="categoryFilter"
                     class="w-full px-3 py-3 text-sm sm:px-4 sm:text-base bg-white border border-[#E5DCCF] rounded-lg text-[#394832]">
                     <option value="">Toutes les catégories</option>
@@ -212,19 +217,21 @@
 
             <div id="Divsort" class="w-full min-w-0 md:flex-1 md:min-w-180px">
             </div>
-            <button id="btnAdd" type="button" class="px-5 py-3 bg-blue-950 text-white rounded-lg hover:bg-blue-700">
+            <button id="btnAdd" type="button"
+                class="px-3 py-2 bg-blue-950 text-white text-sm  rounded-lg hover:bg-blue-700">
                 + Ajouter plante
             </button>
 
         </section>
 
-        <section id="plantsSection" class="flex flex-wrap gap-4 w-full justify-center sm:gap-5 md:gap-6 ">
+        <section id="plantsSection" aria-label="Liste des plantes disponibles"
+            class="flex flex-wrap gap-4 w-full justify-center sm:gap-5 md:gap-6 ">
 
 
         </section>
 
-        <div id="emptyState" class="flex flex-col items-center justify-center text-center py-8 px-4 sm:py-12 sm:px-6"
-            hidden>
+        <div id="emptyState" aria-live="polite"
+            class="flex flex-col items-center justify-center text-center py-8 px-4 sm:py-12 sm:px-6" hidden>
 
             <h3 class="text-lg text-[#394832] mb-3 sm:text-xl">
                 Aucune plante trouvée 🌱
@@ -236,7 +243,9 @@
             </p>
 
         </div>
-        <dialog id="modalDelete" class=" flex-col py-8 px-4 gap-1.5">
+        <dialog id="modalDelete" class=" flex-col py-8 px-4 gap-1.5" aria-labelledby="deleteTitle"
+            aria-describedby="deleteDescription">
+            <h2 id="deleteTitle" id="deleteDescription">Confirmation de suppression</h2>
             <span class="text-sm text-red-800 max-w-md leading-relaxed sm:text-base">vous voullez vraiment supprimer
                 ?</span>
             <button id="annulerDelete"
@@ -252,7 +261,7 @@
 
 
                     <div id="DivNom">
-                        <label class="block text-sm text-gray-700 mb-1">
+                        <label for="editPlantName" class="block text-sm text-gray-700 mb-1">
                             Nom de la plante
                         </label>
                         <input type="text" id="editPlantName" class="w-full border border-gray-300 rounded-lg p-3"
@@ -260,7 +269,7 @@
                     </div>
 
                     <div id="DivImage">
-                        <label class="block text-sm text-gray-700 mb-1">
+                        <label for="editPlantImage" class="block text-sm text-gray-700 mb-1">
                             URL de l'image
                         </label>
                         <input type="text" id="editPlantImage" class="w-full border border-gray-300 rounded-lg p-3"
@@ -268,7 +277,7 @@
                     </div>
 
                     <div id="DivCategorie">
-                        <label class="block text-sm text-gray-700 mb-1">
+                        <label for="editPlantCategory" class="block text-sm text-gray-700 mb-1">
                             Catégorie
                         </label>
                         <select id="editPlantCategory" class="w-full border border-gray-300 rounded-lg p-3">
@@ -282,7 +291,7 @@
                     </div>
 
                     <div id="DivExposition">
-                        <label class="block text-sm text-gray-700 mb-1">
+                        <label for="editPlantExposition" class="block text-sm text-gray-700 mb-1">
                             Exposition
                         </label>
                         <select id="editPlantExposition" class="w-full border border-gray-300 rounded-lg p-3">
@@ -294,7 +303,7 @@
                     </div>
 
                     <div id="DivWatering">
-                        <label class="block text-sm text-gray-700 mb-1">
+                        <label for="editPlantWatering" class="block text-sm text-gray-700 mb-1">
                             Arrosage
                         </label>
                         <select id="editPlantWatering" class="w-full border border-gray-300 rounded-lg p-3">
@@ -308,7 +317,7 @@
                     <div class="flex  gap-4">
 
                         <div id="DivQuantity">
-                            <label class="block text-sm  text-gray-700 mb-1">
+                            <label for="editPlantQuantity" class="block text-sm  text-gray-700 mb-1">
                                 Quantité
                             </label>
                             <input type="number" id="editPlantQuantity" min="0"
@@ -316,7 +325,7 @@
                         </div>
 
                         <div id="DivPrice">
-                            <label class="block text-sm text-gray-700 mb-1">
+                            <label for="editPlantPrice" class="block text-sm text-gray-700 mb-1">
                                 Prix unitaire (DH)
                             </label>
                             <input type="number" id="editPlantPrice" min="0"

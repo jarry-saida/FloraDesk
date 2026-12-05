@@ -1,3 +1,4 @@
+import villesMaroc from "./data/villesMaroc.js";
 import {
     dataPlants, AfficherPlantes, AfficherStatistique,
     supprimerSwal, modificationSwal, AjouterPlant,
@@ -121,6 +122,11 @@ searchInput.addEventListener("input", afficherPlantesFiltrees);
 afficherSelectVille();
 const BtnSearchVille = document.querySelector("#searchVille");
 // console.log(BtnSearchVille);
+
+
+
+
+
 BtnSearchVille.addEventListener("click",afficherMeteoApi);
 const btnRéessayer = document.getElementById("btnRéessayer");
 btnRéessayer.addEventListener("click", () => {

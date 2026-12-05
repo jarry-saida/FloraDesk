@@ -51,7 +51,11 @@ const SectionPlants = document.querySelector("#plantsSection");
 // console.log(SectionPlants);
 export function AfficherPlantes(dataPlants) {
     SectionPlants.innerHTML = "";
+
     for (let i = 0; i < dataPlants.length; i++) {
+        if (dataPlants[i].quantity == 0) {
+            continue;
+        }
         SectionPlants.innerHTML += `
             <article data-id = "${dataPlants[i].id}"  class="flex flex-col w-full bg-white rounded-xl shadow-md  hover:shadow-xl sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)]
                 xl:w-[calc(25%-18px)]" >

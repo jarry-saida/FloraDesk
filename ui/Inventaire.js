@@ -32,8 +32,14 @@ const spanTotalQuantity = document.querySelector("#totalQuantity");
 const spanTotalValue = document.querySelector("#totalValue");
 // console.log(spanTotalValue);
 export function AfficherStatistique(dataPlants) {
-
-    spanTotalReferences.textContent = dataPlants.length;
+    let totalQuantity = 0;
+    dataPlants.forEach(plant => {
+        if (plant.quantity > 0) {
+            totalQuantity++;
+        }        
+    });
+    // console.log(totalQuantity);
+    spanTotalReferences.textContent = totalQuantity;
 
     const TotalValue = dataPlants.reduce((total, plant) => {
         return total + (plant.quantity * plant.price);

@@ -36,7 +36,7 @@ export function AfficherStatistique(dataPlants) {
     dataPlants.forEach(plant => {
         if (plant.quantity > 0) {
             totalQuantity++;
-        }        
+        }
     });
     // console.log(totalQuantity);
     spanTotalReferences.textContent = totalQuantity;
@@ -124,6 +124,9 @@ export function AjouterPlant() {
     }
     btnSubmit.hidden = true;
     btnAjouterModale.hidden = false;
+
+
+
     const newPlant = {
         id: Date.now().toString(),
         name: inputName.value,

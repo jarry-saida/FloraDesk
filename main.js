@@ -1,11 +1,10 @@
-import villesMaroc from "./data/villesMaroc.js";
 import {
     dataPlants, AfficherPlantes, AfficherStatistique,
     supprimerSwal, modificationSwal, AjouterPlant,
     afficherSelectSort, RegexModal, filterSelect, searchInput, afficherPlantesFiltrees
 }
     from "./ui/Inventaire.js";
-import { afficherSelectVille,afficherMeteoApi} from "./ui/weather.js"
+import { afficherSelectVille, afficherMeteoApi } from "./ui/weather.js"
 // console.log(plants);
 AfficherStatistique(dataPlants);
 AfficherPlantes(dataPlants);
@@ -33,13 +32,16 @@ document.addEventListener("click", (e) => {
     const articlePlant = e.target.closest("[data-id]");
     // console.log(e.currentTarget.closest("[data-id]"));
     if (target.closest(".btnDelete")) {
+        //fct delete
         modalDelete.showModal();
         // console.log(articlePlant);
         valueIdDelete = articlePlant.dataset.id;
         // console.log(valueIdDelete);
     }
     if (target.closest(".btnEdit")) {
+        //fct edit
         modalEditPlant.showModal();
+        formEditPlant.reset();
         btnAjouterModale.hidden = true;
         btnSubmit.hidden = false;
         // console.log("target", modalEditPlant)
@@ -69,11 +71,12 @@ const btnConfirmDelete = document.querySelector("#confirmDelete");
 const btnAnnulerDelete = document.querySelector("#annulerDelete");
 // console.log(btnAnnulerDelete);
 btnAnnulerDelete.addEventListener("click", () => modalDelete.close());
+//fct delete
 btnConfirmDelete.addEventListener("click", () => {
     const index = dataPlants.findIndex((plant) => valueIdDelete == plant.id);
     // console.log(index);
     dataPlants.splice(index, 1);
-    // console.log("newdata " ,dataPlants);
+    // console.log("newdata ",dataPlants);
     modalDelete.close();
     supprimerSwal();
     AfficherStatistique(dataPlants);
@@ -84,6 +87,7 @@ btnAnnulerEdit.addEventListener("click", () => modalEditPlant.close());
 const formEditPlant = document.querySelector("#formEditPlant");
 // console.log(formEditPlant);
 btnAjouterModale.addEventListener("click", AjouterPlant);
+//edit
 formEditPlant.addEventListener("submit", (e) => {
     e.preventDefault();
     if (!RegexModal()) {
@@ -109,6 +113,12 @@ btnAdd.addEventListener("click", () => {
     formEditPlant.reset();
     btnSubmit.hidden = true;
     btnAjouterModale.hidden = false;
+
+    selectWatering.disabled = false;
+    selectExposition.disabled = false;
+    inputImage.readOnly = false;
+    inputName.readOnly = false;
+
     modalEditPlant.showModal();
 });
 afficherSelectSort();
@@ -122,12 +132,7 @@ searchInput.addEventListener("input", afficherPlantesFiltrees);
 afficherSelectVille();
 const BtnSearchVille = document.querySelector("#searchVille");
 // console.log(BtnSearchVille);
-
-
-
-
-
-BtnSearchVille.addEventListener("click",afficherMeteoApi);
+BtnSearchVille.addEventListener("click", afficherMeteoApi);
 const btnRéessayer = document.getElementById("btnRéessayer");
 btnRéessayer.addEventListener("click", () => {
     afficherMeteoApi();
